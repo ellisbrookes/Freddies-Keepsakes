@@ -88,7 +88,7 @@ group :development, :test do
   gem "rubocop", "~> 1.93"
   gem "rubocop-performance", "~> 1.5"
   gem "rubocop-rails", "~> 2.3"
-  gem "rubocop-rspec", "~> 3.0"
+  gem "rubocop-rspec", "~> 3.11"
 end
 
 gem "solidus_admin", ">= 0.2"

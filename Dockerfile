@@ -32,7 +32,8 @@ FROM base AS build
 
 # Install packages needed to build gems
 RUN apt-get update -qq && \
-    apt-get install --no-install-recommends -y build-essential git libvips libyaml-dev pkg-config && \
+    # nodejs is the JavaScript runtime ExecJS needs to precompile Solidus's admin assets.
+    apt-get install --no-install-recommends -y build-essential git libvips libyaml-dev pkg-config nodejs && \
     rm -rf /var/lib/apt/lists /var/cache/apt/archives
 
 # Install application gems

@@ -511,7 +511,7 @@ GEM
       kaminari-activerecord (~> 1.1)
       responders
       solidus_core (= 4.8.2)
-    solidus_auth_devise (2.6.2)
+    solidus_auth_devise (2.6.3)
       deface (~> 1.0)
       devise (>= 4.1)
       devise-encryptable (= 0.2.0)

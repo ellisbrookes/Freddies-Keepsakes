@@ -45,6 +45,10 @@ env:
     # When you start using multiple servers, you should split out job processing to a dedicated machine.
     SOLID_QUEUE_IN_PUMA: true
 
+    # Show the "coming soon" page instead of the shop. Signed-in admins still see the real site.
+    # Delete this line and redeploy to launch.
+    COMING_SOON: true
+
     # Set number of processes dedicated to Solid Queue (default: 1)
     # JOB_CONCURRENCY: 3
 

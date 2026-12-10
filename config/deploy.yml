@@ -49,6 +49,14 @@ env:
     # Delete this line and redeploy to launch.
     COMING_SOON: true
 
+    # Used for links and the logo in emails.
+    APP_HOST: freddieskeepsakes.co.uk
+
+    # Outgoing email (your mailbox's SMTP settings). The password is in the Rails credentials (smtp.password).
+    SMTP_ADDRESS: mail.skedulaa.com
+    SMTP_PORT: 587
+    SMTP_USERNAME: hello@freddieskeepsakes.co.uk
+
     # Set number of processes dedicated to Solid Queue (default: 1)
     # JOB_CONCURRENCY: 3
 

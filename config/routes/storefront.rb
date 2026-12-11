@@ -69,5 +69,8 @@ PagesController::PAGES.each_key do |slug|
   get slug, to: "pages#show", page: slug, as: "#{slug.underscore}_page"
 end
 
+# Sitemap for search engines
+get "sitemap.xml", to: "sitemaps#show", as: :sitemap, defaults: { format: :xml }
+
 # Contact form on /contact
 post "contact", to: "contact_messages#create", as: :contact_messages

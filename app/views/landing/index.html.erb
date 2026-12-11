@@ -1,4 +1,12 @@
 <%# Brand homepage. %>
+<% content_for :head do %>
+  <%= social_meta_tags(
+        title: "#{current_store.name} · Personalised gifts, made with love",
+        description: "Dino pyjamas, personalised tops, door signs, taggies, tumblers and lots of other lovely personalised goodies, handmade by a one-person business.",
+        url: site_url
+      ) %>
+  <%= site_structured_data(current_store) %>
+<% end %>
 
 <%# Hero: the illustration fills the section on large screens, with the text in the clear space in its middle. On smaller screens the text sits under it. %>
 <section class="relative bg-[#EFE7DA] text-brand-slate-deep dark:bg-[#2C353F] dark:text-sand lg:flex lg:aspect-[21/10] lg:items-center lg:justify-center lg:overflow-hidden">

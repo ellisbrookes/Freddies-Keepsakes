@@ -11,6 +11,17 @@ module ComingSoon
 
   included do
     before_action :show_coming_soon, if: :coming_soon?
+    helper_method :coming_soon?
+  end
+
+  class_methods do
+    # Keeps a controller's pages open while coming-soon mode is on (the contact
+    # form, so people can pre-order, and the policy pages it links to). They use
+    # the simple coming-soon page layout instead of the shop's header and footer.
+    def open_during_coming_soon
+      skip_before_action :show_coming_soon
+      layout -> { coming_soon? ? "coming_soon_page" : "storefront" }
+    end
   end
 
   private

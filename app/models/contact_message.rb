@@ -8,6 +8,7 @@ class ContactMessage
 
   TOPICS = [
     "A personalised order",
+    "A pre-order",
     "An existing order",
     "Delivery or returns",
     "Something else"

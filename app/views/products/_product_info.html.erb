@@ -1,3 +1,11 @@
-<p class="font-sans text-body" itemprop="description">
-  <%= product_description(product) rescue t('spree.product_has_no_description') %>
-</p>
+<%# A div, not a p: the description is split into <p> paragraphs, and a <p>
+    inside a <p> makes the browser spill each one into the column's gap.
+    simple_format wraps every paragraph (Solidus's product_description leaves
+    the last one bare) and sanitizes the HTML. %>
+<div class="font-sans text-body space-y-4" itemprop="description">
+  <% if product.description.present? %>
+    <%= simple_format(product.description) %>
+  <% else %>
+    <p><%= t('spree.product_has_no_description') %></p>
+  <% end %>
+</div>

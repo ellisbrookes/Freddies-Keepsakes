@@ -1,7 +1,7 @@
 <div class="product-submit">
   <%= render 'cart_line_items/product_availability', product: product %>
 
-  <div class="flex items-center justify-start gap-x-7">
+  <div class="flex flex-wrap items-center justify-start gap-4 sm:gap-x-7">
     <div class="text-input">
       <%= number_field_tag "quantity", 1, step: 1, class: 'min-w-[100px]', :onchange => "addToCartButtonPriceChangeHandler('#{product.price}')" %>
     </div>

@@ -1,16 +1,30 @@
 <% @body_id = 'product-details' %>
 
+<%
+  # Only give up a column to thumbnails when there's something to pick between:
+  # several product images, or variant images (the size picker swaps those).
+  # Otherwise the image sits beside the details with no empty column.
+  thumbnail_images = @product.gallery.images.select do |image|
+    @product.has_variants? ? image.viewable_id != @product.master.id : image.viewable_id == @product.master.id
+  end
+  show_thumbnails = @product.has_variants? ? thumbnail_images.any? : thumbnail_images.size > 1
+%>
+
 <% cache [I18n.locale, current_pricing_options, @product] do %>
   <section itemscope itemtype="http://schema.org/Product">
     <div class="wrapper grid-container py-4 lg:pb-12">
-      <div class="col-span-full lg:col-span-8">
-        <div class="flex flex-col-reverse gap-4 overflow-auto lg:h-full lg:grid-container lg:max-h-[680px]">
-          <%= render 'product_thumbnails', product: @product %>
-          <%= render 'product_image', product: @product %>
-        </div>
+      <div class="col-span-full <%= show_thumbnails ? 'lg:col-span-8' : 'lg:col-span-6' %>">
+        <% if show_thumbnails %>
+          <div class="flex flex-col-reverse gap-4 overflow-auto lg:h-full lg:grid-container lg:max-h-[680px]">
+            <%= render 'product_thumbnails', product: @product %>
+            <%= render 'product_image', product: @product %>
+          </div>
+        <% else %>
+          <%= render 'product_image', product: @product, full_width: true %>
+        <% end %>
       </div>
 
-      <div class="flex flex-col col-span-full gap-y-8 lg:col-span-4 lg:gap-y-16">
+      <div class="flex flex-col col-span-full gap-y-8 <%= show_thumbnails ? 'lg:col-span-4' : 'lg:col-span-6' %>">
         <%= render 'product_header', product: @product %>
         <%= render 'product_promotions', product: @product %>
         <%= render 'cart_line_items/form', product: @product %>
@@ -18,8 +32,10 @@
       </div>
     </div>
 
-    <div class="col-span-full pt-12">
-      <%= render partial: 'home/collection', :locals => { :title => "You May Also Like", :products => @similar_products } %>
-    </div>
+    <% if @similar_products.any? %>
+      <div class="col-span-full pt-12">
+        <%= render partial: 'home/collection', :locals => { :title => "You May Also Like", :products => @similar_products } %>
+      </div>
+    <% end %>
   </section>
 <% end %>

@@ -1,4 +1,4 @@
-<div class="col-span-full md:col-span-9">
+<div class="col-span-full <%= 'md:col-span-9' unless local_assigns[:full_width] %>">
   <picture class="flex justify-center items-center bg-gray-50 w-full h-full rounded-lg md:rounded-xl lg:rounded-2xl aspect-square">
     <%= render(ImageComponent.new(
       image: product.gallery.images.first,

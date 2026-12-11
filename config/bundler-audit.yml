@@ -8,3 +8,12 @@ ignore:
   # only in view_component >= 4.14, but solidus_admin 0.5.1 pins ~> 3.9.
   # Remove this once solidus_admin allows view_component 4.
   - GHSA-8qw7-6phv-7q6p
+  # image_processing: code/command execution when *user input* chooses the
+  # operations passed to #apply or the MiniMagick #loader/#saver option names.
+  # Here every transformation comes from Solidus's fixed, developer-defined
+  # image styles (Spree::ActiveStorageAdapter::Attachment#variant), and Active
+  # Storage variant URLs are signed, so visitors can't pick operations or
+  # options. The fixes are only in image_processing >= 2.0.3, but solidus_core
+  # 4.8.2 pins ~> 1.10. Remove these once Solidus allows image_processing 2.
+  - GHSA-jm85-wxjw-3vv5
+  - GHSA-v99p-m5vm-fqqc

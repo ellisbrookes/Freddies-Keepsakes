@@ -3,21 +3,20 @@
   detail (e.g. "1 × £24.00"), amount (optional, shown on the right).
   Customer text uses plain (escaped) output.
 %>
-<% text = "font-family:Arial,sans-serif;font-size:15px;line-height:22px;color:#28313B;" %>
-<% muted = "font-family:Arial,sans-serif;font-size:13px;line-height:19px;color:#616161;" %>
-<% cell = "padding:12px 0;border-bottom:1px solid #E4E8EB;vertical-align:top;" %>
+<% s = EmailStyles %>
+<% cell = "padding:14px 0;border-bottom:1px solid #{s::CARD_BORDER};vertical-align:top;" %>
 <tr>
   <td style="<%= cell %>">
-    <div style="<%= text %>font-weight:bold;"><%= product_name %></div>
+    <div style="<%= s::TEXT %>font-weight:bold;"><%= product_name %></div>
     <% if options_text.present? %>
-      <div style="<%= muted %>"><%= options_text %></div>
+      <div style="<%= s::SMALL %>"><%= options_text %></div>
     <% end %>
     <% if personalisation.present? %>
-      <div style="<%= muted %>color:#17748A;">Personalisation: “<%= personalisation %>”</div>
+      <div style="<%= s::SMALL %>color:<%= s::TEAL %>;">Personalisation: “<%= personalisation %>”</div>
     <% end %>
     <% if local_assigns[:detail].present? %>
-      <div style="<%= muted %>"><%= detail %></div>
+      <div style="<%= s::SMALL %>"><%= detail %></div>
     <% end %>
   </td>
-  <td style="<%= cell %><%= text %>text-align:right;white-space:nowrap;padding-left:12px;"><%= local_assigns[:amount] %></td>
+  <td style="<%= cell %><%= s::TEXT %>text-align:right;white-space:nowrap;padding-left:12px;"><%= local_assigns[:amount] %></td>
 </tr>

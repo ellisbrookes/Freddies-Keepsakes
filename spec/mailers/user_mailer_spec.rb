@@ -31,7 +31,8 @@ RSpec.describe UserMailer, type: :mailer do
 
       context 'body includes' do
         it 'password reset url' do
-          expect(@message.body.raw_source).to include "http://#{store.url}/user/password/edit"
+          expect(@message.text_part.body.decoded).to include "http://#{store.url}/user/password/edit"
+          expect(@message.html_part.body.decoded).to include "http://#{store.url}/user/password/edit"
         end
       end
     end

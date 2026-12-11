@@ -1,59 +1,84 @@
 <%#
-  Order confirmation email. Based on solidus_core's template, restyled for the shop
-  and showing each item's personalisation. Customer text uses plain (escaped) output.
+  Order confirmation email (the customer's receipt). Based on solidus_core's
+  template, in the shop's linen theme, showing each item's personalisation, when
+  it was placed, how it was paid and where it's going. The PDF invoice is
+  attached by OrderMailerInvoiceAttachment. Customer text uses escaped output.
 %>
 <%
-  text = "font-family:Arial,sans-serif;font-size:15px;line-height:22px;color:#28313B;"
-  muted = "font-family:Arial,sans-serif;font-size:13px;line-height:19px;color:#616161;"
-  amount = "#{text}text-align:right;white-space:nowrap;padding-left:12px;"
+  s = EmailStyles
+  receipt = OrderReceipt.new(@order)
+  amount = "#{s::TEXT}text-align:right;white-space:nowrap;padding:5px 0 5px 12px;"
   summary_row = lambda do |label, value, bold: false|
-    weight = bold ? "font-weight:bold;" : ""
-    %(<tr><td style="#{text}#{weight}padding:4px 0;">#{ERB::Util.html_escape(label)}</td><td style="#{amount}#{weight}padding:4px 0 4px 12px;">#{ERB::Util.html_escape(value)}</td></tr>).html_safe
+    weight = bold ? "font-weight:bold;font-size:17px;" : ""
+    %(<tr><td style="#{s::TEXT}#{weight}padding:5px 0;">#{ERB::Util.html_escape(label)}</td><td style="#{amount}#{weight}">#{ERB::Util.html_escape(value)}</td></tr>).html_safe
   end
 %>
-<table width="100%" cellpadding="0" cellspacing="0" role="presentation">
-  <tr>
-    <td style="padding:8px 0 0;">
-      <p style="<%= text %>font-size:18px;margin:0 0 12px;"><%= t('.dear_customer') %></p>
-      <p style="<%= text %>margin:0 0 20px;"><%= t('.instructions') %></p>
+<h1 style="<%= s::GREETING %>"><%= t('.dear_customer') %></h1>
+<p style="<%= s::TEXT %>margin:0 0 26px;"><%= t('.instructions') %></p>
 
-      <p style="<%= text %>font-size:17px;font-weight:bold;color:#465361;margin:0 0 4px;">
-        <%= t('.order_summary') %> &middot; <%= @order.number %>
-      </p>
+<p style="<%= s::LABEL %>">Order <%= @order.number %></p>
+<h2 style="<%= s::HEADING %>"><%= t('.order_summary') %></h2>
+<p style="<%= s::SMALL %>margin:0 0 8px;">Placed on <%= receipt.placed_on_text %></p>
 
-      <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="border-top:2px solid #465361;">
-        <% @order.line_items.each do |item| %>
-          <%= render "spree/shared/email_item",
-                product_name: item.variant.product.name, options_text: item.variant.options_text,
-                personalisation: item.personalisation,
-                detail: "#{item.quantity} × #{item.single_money}", amount: item.display_amount %>
-        <% end %>
-      </table>
-
-      <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin-top:8px;">
-        <%= summary_row.call(t('.subtotal'), @order.display_item_total.to_s) %>
-        <% if @order.line_item_adjustments.exists? && @order.all_adjustments.promotion.exists? %>
-          <% @order.all_adjustments.promotion.group_by(&:label).each do |label, adjustments| %>
-            <%= summary_row.call("#{t('spree.promotion')} #{label}", Spree::Money.new(adjustments.sum(&:amount), currency: @order.currency).to_s) %>
-          <% end %>
-        <% end %>
-        <% @order.shipments.group_by { |s| s.selected_shipping_rate.try(:name) }.each do |name, shipments| %>
-          <%= summary_row.call("#{t('spree.shipping')}: #{name}", Spree::Money.new(shipments.sum(&:total_before_tax), currency: @order.currency).to_s) %>
-        <% end %>
-        <% if @order.all_adjustments.tax.exists? %>
-          <% @order.all_adjustments.tax.group_by(&:label).each do |label, adjustments| %>
-            <%= summary_row.call("#{t('spree.tax')} #{label}", Spree::Money.new(adjustments.sum(&:amount), currency: @order.currency).to_s) %>
-          <% end %>
-        <% end %>
-        <% @order.adjustments.each do |adjustment| %>
-          <% next if (adjustment.source_type == 'Spree::TaxRate') and (adjustment.amount == 0) %>
-          <%= summary_row.call(adjustment.label, adjustment.display_amount.to_s) %>
-        <% end %>
-        <tr><td colspan="2" style="border-top:1px solid #465361;font-size:0;line-height:0;padding:4px 0 0;">&nbsp;</td></tr>
-        <%= summary_row.call(t('.total'), @order.display_total.to_s, bold: true) %>
-      </table>
-
-      <p style="<%= text %>margin:24px 0 0;"><%= t('.thanks') %></p>
-    </td>
-  </tr>
+<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="<%= s::RULE %>">
+  <% @order.line_items.each do |item| %>
+    <%= render "spree/shared/email_item",
+          product_name: item.variant.product.name, options_text: item.variant.options_text,
+          personalisation: item.personalisation,
+          detail: "#{item.quantity} × #{item.single_money}", amount: item.display_amount %>
+  <% end %>
 </table>
+
+<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin-top:10px;">
+  <%= summary_row.call(t('.subtotal'), @order.display_item_total.to_s) %>
+  <% if @order.line_item_adjustments.exists? && @order.all_adjustments.promotion.exists? %>
+    <% @order.all_adjustments.promotion.group_by(&:label).each do |label, adjustments| %>
+      <%= summary_row.call("#{t('spree.promotion')} #{label}", Spree::Money.new(adjustments.sum(&:amount), currency: @order.currency).to_s) %>
+    <% end %>
+  <% end %>
+  <% @order.shipments.group_by { |shipment| shipment.selected_shipping_rate.try(:name) }.each do |name, shipments| %>
+    <%= summary_row.call("#{t('spree.shipping')}: #{name}", Spree::Money.new(shipments.sum(&:total_before_tax), currency: @order.currency).to_s) %>
+  <% end %>
+  <% if @order.all_adjustments.tax.exists? %>
+    <% @order.all_adjustments.tax.group_by(&:label).each do |label, adjustments| %>
+      <%= summary_row.call("#{t('spree.tax')} #{label}", Spree::Money.new(adjustments.sum(&:amount), currency: @order.currency).to_s) %>
+    <% end %>
+  <% end %>
+  <% @order.adjustments.each do |adjustment| %>
+    <% next if (adjustment.source_type == 'Spree::TaxRate') and (adjustment.amount == 0) %>
+    <%= summary_row.call(adjustment.label, adjustment.display_amount.to_s) %>
+  <% end %>
+  <tr><td colspan="2" style="<%= s::RULE %>font-size:0;line-height:0;padding:6px 0 0;">&nbsp;</td></tr>
+  <%= summary_row.call(t('.total'), @order.display_total.to_s, bold: true) %>
+  <% receipt.payments.each do |payment| %>
+    <tr>
+      <td style="<%= s::SMALL %>padding:2px 0;">Paid with <%= payment.description %></td>
+      <td style="<%= s::SMALL %>text-align:right;white-space:nowrap;padding:2px 0 2px 12px;"><%= payment.amount %></td>
+    </tr>
+  <% end %>
+</table>
+
+<% shipping_lines = receipt.shipping_address_lines %>
+<% billing_lines = receipt.billing_same_as_shipping? ? [] : receipt.billing_address_lines %>
+<% if shipping_lines.any? || billing_lines.any? %>
+  <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin-top:28px;<%= s::PANEL %>">
+    <tr>
+      <% if shipping_lines.any? %>
+        <td class="email-stack" width="50%" style="vertical-align:top;padding:18px 20px;">
+          <p style="<%= s::LABEL %>">Delivering to</p>
+          <p style="<%= s::TEXT %>margin:0;"><%= safe_join(shipping_lines, tag.br) %></p>
+        </td>
+      <% end %>
+      <% if billing_lines.any? %>
+        <td class="email-stack" width="50%" style="vertical-align:top;padding:18px 20px;">
+          <p style="<%= s::LABEL %>">Billing address</p>
+          <p style="<%= s::TEXT %>margin:0;"><%= safe_join(billing_lines, tag.br) %></p>
+        </td>
+      <% end %>
+    </tr>
+  </table>
+<% end %>
+
+<p style="<%= s::SMALL %>margin:20px 0 0;">Your invoice is attached as a PDF<% if @order.user %>, and you can download it any time from your order in your account<% end %>.</p>
+
+<p style="<%= s::TEXT %>margin:26px 0 0;"><%= t('.thanks') %></p>

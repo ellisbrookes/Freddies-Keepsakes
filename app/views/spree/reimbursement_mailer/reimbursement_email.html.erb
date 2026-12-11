@@ -1,0 +1,38 @@
+<%# Refund email (sent when a return is reimbursed), in the shop's linen theme. Replaces solidus_core's plain template. %>
+<% s = EmailStyles %>
+<% scope = "spree.reimbursement_mailer.reimbursement_email" %>
+<h1 style="<%= s::GREETING %>"><%= t("#{scope}.dear_customer") %></h1>
+<p style="<%= s::TEXT %>margin:0 0 26px;"><%= t("#{scope}.instructions") %></p>
+
+<p style="<%= s::LABEL %>">Order <%= @reimbursement.order.number %></p>
+<h2 style="<%= s::HEADING %>margin-bottom:10px;"><%= t("#{scope}.refund_summary") %></h2>
+<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="<%= s::RULE %>">
+  <% @reimbursement.return_items.each do |return_item| %>
+    <%= render "spree/shared/email_item",
+          product_name: return_item.variant.product.name, options_text: return_item.variant.options_text,
+          personalisation: return_item.inventory_unit&.line_item&.personalisation,
+          amount: return_item.display_total %>
+  <% end %>
+</table>
+<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin-top:10px;">
+  <tr>
+    <td style="<%= s::TEXT %>font-weight:bold;font-size:17px;padding:5px 0;">Total refunded</td>
+    <td style="<%= s::TEXT %>font-weight:bold;font-size:17px;text-align:right;white-space:nowrap;padding:5px 0 5px 12px;"><%= @reimbursement.display_total %></td>
+  </tr>
+</table>
+<p style="<%= s::SMALL %>margin:8px 0 0;">It goes back to the card or account you paid with, and usually shows within 5 to 10 working days.</p>
+
+<% exchanges = @reimbursement.return_items.exchange_requested %>
+<% if exchanges.present? %>
+  <h2 style="<%= s::HEADING %>margin:28px 0 10px;"><%= t("#{scope}.exchange_summary") %></h2>
+  <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="<%= s::RULE %>">
+    <% exchanges.each do |return_item| %>
+      <%= render "spree/shared/email_item",
+            product_name: "#{return_item.variant.product.name} → #{return_item.exchange_variant.product.name}",
+            options_text: [ return_item.variant.options_text, return_item.exchange_variant.options_text ].compact_blank.join(" → "),
+            personalisation: nil %>
+    <% end %>
+  </table>
+<% end %>
+
+<p style="<%= s::TEXT %>margin:26px 0 0;"><%= t("#{scope}.thanks") %></p>

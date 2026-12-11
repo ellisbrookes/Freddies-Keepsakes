@@ -13,8 +13,12 @@
     <%= render 'order_details', order: @order %>
   </fieldset>
 
-  <div class="order-page__actions mb-6 p-6 text-end lg:text-center">
+  <div class="order-page__actions mb-6 p-6 flex flex-wrap gap-3 justify-end lg:justify-center">
     <%= render partial: "shared/call_to_action", :locals => { :label => t('spree.back_to_store'), :url => store_path } %>
+
+    <% if @order.completed? %>
+      <%= render partial: "shared/call_to_action", :locals => { :label => "Download invoice (PDF)", :type => 'secondary', :url => order_invoice_path(@order, token: params[:token].presence), :target => '_blank' } %>
+    <% end %>
 
     <% unless order_just_completed?(@order) %>
       <% if spree_current_user && respond_to?(:account_path) %>

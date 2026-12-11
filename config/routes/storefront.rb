@@ -68,3 +68,6 @@ get "/cart_link", to: "store#cart_link", as: :cart_link
 PagesController::PAGES.each_key do |slug|
   get slug, to: "pages#show", page: slug, as: "#{slug.underscore}_page"
 end
+
+# Contact form on /contact
+post "contact", to: "contact_messages#create", as: :contact_messages

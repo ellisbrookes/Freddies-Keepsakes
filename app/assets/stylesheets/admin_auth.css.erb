@@ -15,8 +15,8 @@ body.admin-auth {
   margin: 0;
   padding: 0;
   min-height: 100vh;
-  background-color: #2E3843;
-  background-image: radial-gradient(ellipse at top, #465361 0%, #2E3843 60%);
+  background-color: #F4EEE4;
+  background-image: radial-gradient(ellipse at top, #F7F1E6 0%, #EFE7DA 70%);
   color: #28313B;
 }
 
@@ -33,7 +33,7 @@ body.admin-auth {
 
 .admin-auth__logo img {
   display: block;
-  height: 64px;
+  height: 72px;
   width: auto;
 }
 
@@ -41,10 +41,49 @@ body.admin-auth {
   box-sizing: border-box;
   width: 100%;
   max-width: 420px;
-  padding: 32px;
-  background: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.45);
+  padding: 32px 32px 56px;
+  position: relative;
+  overflow: hidden;
+  background: #FBF8F2;
+  border-radius: 16px;
+  box-shadow: 0 0 0 1px rgba(46, 56, 67, 0.08), 0 18px 40px -18px rgba(46, 56, 67, 0.35);
+}
+
+/* Sprig and wooden-block corners, as on the shop's closing card */
+.admin-auth__card::before,
+.admin-auth__card::after {
+  content: "";
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.admin-auth__card::before {
+  left: 0;
+  bottom: 0;
+  background-image: url("<%= asset_path('closing-left.svg') %>");
+  background-position: left bottom;
+}
+
+.admin-auth__card::after {
+  right: 0;
+  top: 0;
+  background-image: url("<%= asset_path('closing-right.svg') %>");
+  background-position: right top;
+}
+
+.admin-auth__card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.admin-auth__field .form-control {
+  background-color: #ffffff;
+  border-color: rgba(46, 56, 67, 0.2);
 }
 
 .admin-auth__title {
@@ -174,11 +213,11 @@ body.admin-auth {
 }
 
 .admin-auth__back {
-  color: #BAC4CF;
+  color: #566475;
   font-size: 14px;
   text-decoration: none;
 }
 
 .admin-auth__back:hover {
-  color: #EAD49A;
+  color: #17748A;
 }

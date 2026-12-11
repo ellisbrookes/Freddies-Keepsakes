@@ -1,68 +1,72 @@
 <%
-  title_text_classes = 'text-body-20 md:text-body'
-   
-  price_classes = 
-    @home_collection ? 
-      'text-body-xs lg:text-body lg:ml-4 lg:pb-[2px]' :
-      'ml-4 text-body md:text-body-sm lg:text-body pb-[4px] md:pb-[2px] xl:pb-[4px]'
-  
-  text_flex_classes = 
+  # The home page shows cards in a sideways scroller (overflow-x-auto), which
+  # would clip a lifted card's top edge and shadow, so cards there stay put and
+  # get a ring on hover instead of a lift.
+  hover_classes =
     @home_collection ?
-      'lg:flex justify-between items-end' :
-      'flex justify-between items-end'
-  
-  padding_classes = 
+      'hover:ring-2 hover:ring-inset hover:ring-accent-600/30' :
+      'hover:-translate-y-1 hover:shadow-xl hover:shadow-black/10 motion-reduce:hover:translate-y-0'
+
+  padding_classes = @home_collection ? 'p-2 md:p-4' : 'p-3 md:p-4'
+
+  title_text_classes = @home_collection ? 'text-body-sm md:text-body' : 'text-body'
+
+  text_flex_classes =
     @home_collection ?
-      'p-3 md:p-6' :
-      'p-6'
+      'flex flex-col gap-1 lg:flex-row lg:items-baseline lg:justify-between lg:gap-3' :
+      'flex items-baseline justify-between gap-3'
+
+  price_classes = @home_collection ? 'text-body-xs md:text-body-sm lg:text-body' : 'text-body'
 %>
 
-<li 
-  class="aspect-square bg-gray-50 w-full rounded-lg md:rounded-xl lg:rounded-2xl  <%= additional_classes %>"
+<li
+  class="group relative flex flex-col w-full bg-gray-50 rounded-lg md:rounded-xl lg:rounded-2xl
+         transition duration-300 ease-out motion-reduce:transition-none
+         hover:bg-white <%= hover_classes %>
+         has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-accent-600 has-[a:focus-visible]:ring-offset-2
+         <%= padding_classes %> <%= additional_classes %>"
   itemscope
   itemtype="http://schema.org/Product"
   id="product_<%= product.id %>"
 >
-  <article class="h-full flex flex-col <%= padding_classes %>">
-    <section class="product-card_image h-full">
-      <%= link_to product_path(product), itemprop: 'url' do %>
-        <%= render(
-          ImageComponent.new(
-            image: main_image,
-            size: :small, 
-            itemprop: "image",
-            classes: 'h-0 min-h-full mx-auto object-contain'
-          )
-        ) %>
-      <% end %>
-    </section>
-    <section
-      class="dark:text-black <%= text_flex_classes %>"
+  <%= tag.link itemprop: "url", href: product_path(product) %>
+
+  <div class="product-card_image aspect-square overflow-hidden rounded-md md:rounded-lg bg-white">
+    <%= render(
+      ImageComponent.new(
+        image: main_image,
+        size: :small,
+        itemprop: "image",
+        classes: 'w-full h-full object-contain transition-transform duration-500 ease-out
+                  group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100'
+      )
+    ) %>
+  </div>
+
+  <div class="mt-3 md:mt-4 px-1 dark:text-black <%= text_flex_classes %>">
+    <div class="product-card_header font-sans-md leading-snug <%= title_text_classes %>">
+      <%# The link covers the whole card (after:inset-0), so the card has one link. %>
+      <%= link_to(
+        truncate(product.name, length: 50),
+        product_path(product),
+        class: "info transition-colors duration-200 group-hover:text-accent-600 focus:outline-none
+                after:absolute after:inset-0 after:content-['']",
+        itemprop: "name",
+        title: product.name
+      ) %>
+    </div>
+    <div
+      class="product-card_price shrink-0 font-sans-md <%= price_classes %>"
+      itemprop="offers"
+      itemscope
+      itemtype="http://schema.org/Offer"
     >
-      <header class="product-card_header <%= title_text_classes %>">
-        <span>
-          <%= link_to(
-            truncate(product.name, length: 50),
-            product_path(product),
-            class: 'info',
-            itemprop: "name",
-            title: product.name
-          ) %>
+      <% if display_price %>
+        <span class="price selling" itemprop="price" content="<%= display_price.to_d %>">
+          <%= display_price.to_html %>
         </span>
-      </header>
-      <section 
-        class="product-card_price font-sans-md mt-1 lg:mt-0 <%= price_classes %>"
-        itemprop="offers"
-        itemscope
-        itemtype="http://schema.org/Offer"
-      >
-        <% if display_price %>
-          <span class="price selling" itemprop="price" content="<%= display_price.to_d %>">
-            <%= display_price.to_html %>
-          </span>
-          <span itemprop="priceCurrency" content="<%= display_price.currency %>"></span>
-        <% end %>
-      </section>
-    </section>
-  </article>
+        <span itemprop="priceCurrency" content="<%= display_price.currency %>"></span>
+      <% end %>
+    </div>
+  </div>
 </li>

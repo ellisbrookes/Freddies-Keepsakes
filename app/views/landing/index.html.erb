@@ -1,5 +1,4 @@
 <%# Brand homepage. Images and customer reviews are still placeholders. %>
-<% brand_gradient = "bg-gradient-to-tr from-brand-slate-dark via-brand-slate to-[#677582]" %>
 
 <%# Hero: the illustration fills the section on large screens, with the text in the clear space in its middle. On smaller screens the text sits under it. %>
 <section class="relative bg-[#EFE7DA] text-brand-slate-deep dark:bg-[#2C353F] dark:text-sand lg:flex lg:aspect-[21/10] lg:items-center lg:justify-center lg:overflow-hidden">
@@ -112,12 +111,16 @@
   </div>
 </section>
 
-<%# Closing call to action %>
+<%# Closing call to action: the same linen and illustrated touches as the hero. %>
 <section class="wrapper pt-16 md:pt-24">
-  <div class="<%= brand_gradient %> rounded-2xl px-8 py-14 md:py-20 text-center text-white shadow-xs flex flex-col items-center gap-6">
-    <%= image_tag "logo_mark.png", alt: "", class: "h-16 w-16" %>
-    <h2 class="font-serif text-h5 md:text-h3">Thank you so much for stopping by</h2>
-    <p class="text-body-md text-white/80 max-w-xl">Supporting my little business and being part of my journey genuinely means more than you know.</p>
-    <%= render "shared/call_to_action", label: "Visit the store", url: store_path %>
+  <div class="relative overflow-hidden rounded-2xl bg-[radial-gradient(ellipse_at_center,#F7F1E6,#E9DFCF)] px-8 py-14 md:py-20 text-center text-brand-slate-deep shadow-xs dark:bg-[radial-gradient(ellipse_at_center,#36414D,#262E37)] dark:text-sand dark:ring-1 dark:ring-white/10">
+    <%= image_tag "closing-left.svg", alt: "", loading: "lazy", class: "pointer-events-none absolute bottom-0 left-0 w-28 opacity-70 sm:w-44 sm:opacity-100 md:w-60" %>
+    <%= image_tag "closing-right.svg", alt: "", loading: "lazy", class: "pointer-events-none absolute top-0 right-0 w-28 opacity-70 sm:w-44 sm:opacity-100 md:w-60" %>
+    <div class="relative flex flex-col items-center gap-6">
+      <%= image_tag "logo_mark.png", alt: "", class: "h-16 w-16" %>
+      <h2 class="font-serif text-h5 md:text-h3">Thank you so much for stopping by</h2>
+      <p class="text-body-md text-gray-700 dark:text-gray-200 max-w-xl">Supporting my little business and being part of my journey genuinely means more than you know.</p>
+      <%= render "shared/call_to_action", label: "Visit the store", url: store_path %>
+    </div>
   </div>
 </section>

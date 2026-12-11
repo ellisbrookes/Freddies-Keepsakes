@@ -1,5 +1,5 @@
 <%
-  base_classes = "flex items-center gap-x-1"
+  base_classes = "relative flex items-center"
   form_classes = defined?(locals) && locals[:additional_classes].present? ? "#{base_classes} #{locals[:additional_classes]}" : base_classes
 
   form_id = defined?(locals) && locals[:search_input_id].present? ? locals[:search_input_id] : 'search-input-area'
@@ -15,7 +15,7 @@
       "data-turbo-stream": true,
       "data-search-target": "form" do %>
 
-    <%= search_field_tag :keywords, params[:keywords], placeholder: "Search", id: form_id, class: 'bg-transparent !border-b border-gray-300 lg:border-white/50 lg:text-white lg:placeholder:text-white/70 px-0 py-1 text-sm w-full lg:min-w-[200px] focus:ring-0 focus:border-b-accent-600 lg:focus:border-b-brand-gold', autocomplete: "off",
+    <%= search_field_tag :keywords, params[:keywords], placeholder: "Search", id: form_id, class: 'w-full rounded-full border border-brand-slate/15 bg-white/70 py-2 pl-4 pr-10 text-sm text-brand-slate-deep placeholder:text-gray-500 transition-colors focus:border-accent-400 focus:bg-white focus:ring-2 focus:ring-accent-200 lg:min-w-[220px] dark:border-white/15 dark:bg-white/5 dark:text-sand dark:placeholder:text-gray-400 dark:focus:bg-white/10 dark:focus:ring-accent-500/40', autocomplete: "off",
       "data-action": "input->search#fetchResults
                       keydown.down->search#nextResult
                       keydown.up->search#previousResult
@@ -25,8 +25,8 @@
       "data-search-target": "keywords" %>
 
 
-    <%= button_tag type: 'submit', class: "search-bar__button", title: 'Search', "data-search-id-param": form_id do %>
-      <svg class='w-6 h-6 fill-black dark:fill-white lg:fill-white'>
+    <%= button_tag type: 'submit', class: "search-bar__button absolute right-3 top-1/2 -translate-y-1/2", title: 'Search', "data-search-id-param": form_id do %>
+      <svg class='w-5 h-5 fill-brand-slate dark:fill-sand'>
         <use xlink:href="<%= image_path('remixicon.symbol.svg') %>#ri-search-2-line"></use>
       </svg>
     <% end %>

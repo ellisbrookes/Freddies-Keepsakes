@@ -67,7 +67,7 @@
   }
 
   .categories-menu ul li.current a {
-    @apply text-accent-600 lg:text-brand-gold-light;
+    @apply text-accent-600 dark:text-accent-300;
   }
 
   /* Inputs */

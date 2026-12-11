@@ -1,29 +1,29 @@
-<%# Shown instead of the shop while COMING_SOON=true (see ComingSoon concern). Same linen look and illustration as the landing page. %>
-<div class="flex min-h-svh flex-col bg-sand text-brand-slate-deep">
-  <%# On large screens the hero is a framed card centred on the page, so short pages don't leave a gap above the footer. %>
-  <main class="flex-1 lg:flex lg:flex-col lg:justify-center">
-    <%# Hero: the illustration fills the section on large screens with the text in its clear middle; on smaller screens the text sits under it. %>
-    <section class="relative bg-[#EFE7DA] lg:m-6 lg:flex lg:aspect-[21/10] lg:rounded-2xl lg:shadow-xs lg:items-center lg:justify-center lg:overflow-hidden">
-      <picture class="block lg:absolute lg:inset-0">
-        <source media="(min-width: 992px)" srcset="<%= image_path("hero-wide.webp") %>" type="image/webp">
-        <source media="(min-width: 992px)" srcset="<%= image_path("hero-wide.jpg") %>">
-        <source srcset="<%= image_path("hero.webp") %>" type="image/webp">
-        <%= image_tag "hero.jpg",
-              alt: "Dino pyjamas, a personalised kids top, a door sign, a taggie comforter and a tumbler",
-              width: 2400, height: 1350, fetchpriority: "high",
-              class: "block w-full h-auto lg:h-full lg:object-cover" %>
-      </picture>
-      <div class="relative flex flex-col items-center gap-5 px-5 py-12 text-center lg:max-w-[44%] lg:px-0 lg:py-0 lg:pb-[8%]">
-        <%= image_tag "logo_keepsakes.svg", alt: current_store.name, class: "w-44 sm:w-52 lg:w-40 xl:w-56" %>
-        <h1 class="font-serif text-h4 lg:text-h4 xl:text-h2 text-balance">Something lovely is on its way</h1>
-        <p class="text-body-md lg:text-body xl:text-body-md text-gray-700 max-w-lg">
-          Dino pyjamas, personalised tops, door signs, taggies, tumblers and lots of other lovely goodies, made with care, love and attention by a one-person business. I'm busy getting everything ready, and I can't wait to share it with you.
-        </p>
-      </div>
-    </section>
+<%# Shown instead of the shop while COMING_SOON=true (see ComingSoon concern).
+    On landscape screens 992px+ the illustration fills the whole window (hero-full is shaped like a
+    typical screen, so object-cover crops little) with the text in its clear middle. On phones,
+    tablets and portrait screens the illustration sits on top and the text fills the rest. %>
+<div class="relative flex min-h-svh flex-col bg-[#EFE7DA] text-brand-slate-deep">
+  <main class="relative flex flex-1 flex-col lg:landscape:items-center lg:landscape:justify-center lg:landscape:overflow-hidden">
+    <picture class="block lg:landscape:absolute lg:landscape:inset-0">
+      <source media="(min-width: 992px) and (orientation: landscape)" srcset="<%= image_path("hero-full.webp") %>" type="image/webp">
+      <source media="(min-width: 992px) and (orientation: landscape)" srcset="<%= image_path("hero-full.jpg") %>">
+      <source srcset="<%= image_path("hero.webp") %>" type="image/webp">
+      <%= image_tag "hero.jpg",
+            alt: "Dino pyjamas, a personalised kids top, a door sign, a taggie comforter and a tumbler",
+            width: 2400, height: 1350, fetchpriority: "high",
+            class: "block w-full h-auto lg:landscape:h-full lg:landscape:object-cover" %>
+    </picture>
+
+    <div class="relative flex flex-1 flex-col items-center justify-center gap-5 px-5 py-10 text-center lg:landscape:flex-none lg:landscape:max-w-[42%] lg:landscape:px-0 lg:landscape:py-0 lg:landscape:pb-[7%]">
+      <%= image_tag "logo_keepsakes.svg", alt: current_store.name, class: "w-44 sm:w-52 lg:landscape:w-44 xl:landscape:w-56" %>
+      <h1 class="font-serif text-h4 xl:landscape:text-h2 text-balance">Something lovely is on its way</h1>
+      <p class="text-body-md lg:landscape:text-body xl:landscape:text-body-md text-gray-700 max-w-lg">
+        Dino pyjamas, personalised tops, door signs, taggies, tumblers and lots of other lovely goodies, made with care, love and attention by a one-person business. I'm busy getting everything ready, and I can't wait to share it with you.
+      </p>
+    </div>
   </main>
 
-  <footer class="rounded-t-2xl bg-[#EAE1D2] py-6 text-center text-body-xs text-gray-600">
+  <footer class="py-4 text-center text-body-xs text-gray-500 lg:landscape:absolute lg:landscape:bottom-0 lg:landscape:right-0 lg:landscape:px-6">
     &copy; <%= Date.current.year %> <%= current_store.name %>
   </footer>
 </div>

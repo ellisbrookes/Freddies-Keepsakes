@@ -1,20 +1,25 @@
 <%# Brand homepage. Images and customer reviews are still placeholders. %>
 <% brand_gradient = "bg-gradient-to-tr from-brand-slate-dark via-brand-slate to-[#677582]" %>
 
-<%# Hero %>
-<section class="<%= brand_gradient %> text-white">
-  <div class="wrapper grid-container items-center gap-y-10 py-16 md:py-24">
-    <div class="col-span-full md:col-span-6 flex flex-col items-start gap-6">
-      <p class="text-eyebrow uppercase font-sans-md text-brand-gold">Personalised gifts, made with love</p>
-      <h1 class="font-serif text-h4 md:text-h2">It's the little personal touches that make something extra special</h1>
-      <p class="text-body-md text-white/80 max-w-lg">Personalised tops, jumpers, cups and lots of other lovely goodies. Whether it's the perfect gift for someone you love, a treat for yourself or something completely unique, I'm here to help bring your ideas to life.</p>
-      <div class="flex flex-wrap gap-4">
-        <%= render "shared/call_to_action", label: "Shop the store", url: store_path %>
-        <%= link_to "Meet the maker", "#our-story", class: "w-fit py-3 px-7 rounded-full text-body-sm font-sans-md tracking-wider leading-none uppercase whitespace-nowrap border border-white/40 text-white transition-colors duration-200 hover:border-brand-gold-light hover:text-brand-gold-light" %>
-      </div>
-    </div>
-    <div class="col-span-full md:col-span-5 md:col-start-8">
-      <%= render "landing/placeholder_image", label: "Hero image", dark: true, classes: "aspect-4/5 w-full" %>
+<%# Hero: the illustration fills the section on large screens, with the text in the clear space in its middle. On smaller screens the text sits under it. %>
+<section class="relative bg-[#EFE7DA] text-brand-slate-deep lg:flex lg:aspect-[21/10] lg:items-center lg:justify-center lg:overflow-hidden">
+  <%# Large screens get a wider version of the illustration with more room in the middle for the text. %>
+  <picture class="block lg:absolute lg:inset-0">
+    <source media="(min-width: 992px)" srcset="<%= image_path("hero-wide.webp") %>" type="image/webp">
+    <source media="(min-width: 992px)" srcset="<%= image_path("hero-wide.jpg") %>">
+    <source srcset="<%= image_path("hero.webp") %>" type="image/webp">
+    <%= image_tag "hero.jpg",
+          alt: "Dino pyjamas, a personalised kids top, a door sign, a taggie comforter and a tumbler",
+          width: 2400, height: 1350, fetchpriority: "high",
+          class: "block w-full h-auto lg:h-full lg:object-cover" %>
+  </picture>
+  <div class="relative flex flex-col items-center gap-5 px-5 py-12 text-center lg:max-w-[44%] lg:px-0 lg:py-0 lg:pb-[8%]">
+    <p class="text-eyebrow uppercase font-sans-md text-accent-600">Personalised gifts, made with love</p>
+    <h1 class="font-serif text-h4 lg:text-h5 xl:text-h3">It's the little personal touches that make something extra special</h1>
+    <p class="text-body-md lg:text-body xl:text-body-md text-gray-700 max-w-lg">Personalised tops, jumpers, cups and lots of other lovely goodies. Whether it's the perfect gift for someone you love, a treat for yourself or something completely unique, I'm here to help bring your ideas to life.</p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <%= render "shared/call_to_action", label: "Shop the store", url: store_path %>
+      <%= link_to "Meet the maker", "#our-story", class: "w-fit py-3 px-7 rounded-full text-body-sm font-sans-md tracking-wider leading-none uppercase whitespace-nowrap border border-brand-slate/40 bg-white/60 text-brand-slate-deep transition-colors duration-200 hover:border-brand-slate hover:bg-white" %>
     </div>
   </div>
 </section>

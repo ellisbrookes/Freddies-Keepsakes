@@ -50,12 +50,12 @@
 @layer components {
   .wrapper {
     @apply my-0 mx-auto py-0 px-5;
-    @apply md:px-6 md:max-w-screen-2xl 2xl:px-0;
+    @apply md:px-6 md:max-w-screen-2xl;
   }
 
   .wrapper-mobile-fullwidth {
     @apply my-0 mx-auto py-0 px-0;
-    @apply lg:px-[30px] md:max-w-screen-2xl 2xl:px-0;
+    @apply lg:px-[30px] md:max-w-screen-2xl;
   }
 
   .button-primary {

@@ -19,6 +19,12 @@ RSpec.configure do |config|
       # Stop Chrome's password manager from popping up a "password found in a
       # data breach" dialog after the first login, which blocks all clicks.
       capabilities.add_argument("--disable-features=PasswordLeakDetection")
+      # Headless Chrome reports no mouse, so (hover: hover) media queries, and
+      # with them every Tailwind hover: style, never apply. Report a mouse like
+      # a real desktop browser so hover effects can be tested.
+      capabilities.add_argument(
+        "--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4"
+      )
       capabilities.add_preference("credentials_enable_service", false)
       capabilities.add_preference("profile.password_manager_enabled", false)
       capabilities.add_preference("profile.password_manager_leak_detection", false)

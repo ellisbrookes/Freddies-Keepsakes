@@ -1,6 +1,11 @@
 # frozen_string_literal: true
 
 class ProductCardComponent < ViewComponent::Base
+  # Pages cache rendered cards in the persistent Solid Cache, and Rails can't
+  # see when this component's template changes. Bump this whenever the card's
+  # markup changes so the new design shows straight after a deploy.
+  CACHE_VERSION = 2
+
   def initialize(
     product,
     locale: I18n.locale,

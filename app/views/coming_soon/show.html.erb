@@ -14,10 +14,11 @@
             class: "block w-full h-auto lg:landscape:h-full lg:landscape:object-cover" %>
     </picture>
 
-    <div class="relative flex flex-1 flex-col items-center justify-center gap-5 px-5 py-10 text-center lg:landscape:flex-none lg:landscape:max-w-[42%] lg:landscape:px-0 lg:landscape:py-0 lg:landscape:pb-[7%]">
-      <%= image_tag "logo_keepsakes.svg", alt: current_store.name, class: "w-44 sm:w-52 lg:landscape:w-44 xl:landscape:w-56" %>
-      <h1 class="font-serif text-h4 xl:landscape:text-h2 text-balance">Something lovely is on its way</h1>
-      <p class="text-body-md lg:landscape:text-body xl:landscape:text-body-md text-gray-700 max-w-lg">
+    <%# On wide screens the text is held between the top items and the tumbler (6%–70% of the height), and shrinks on short windows so it never touches the tumbler. %>
+    <div class="relative flex flex-1 flex-col items-center justify-center gap-5 px-5 py-10 text-center lg:landscape:absolute lg:landscape:inset-x-0 lg:landscape:top-[6%] lg:landscape:bottom-[30%] lg:landscape:mx-auto lg:landscape:max-w-[34%] lg:landscape:p-0 lg:landscape:[@media(max-height:820px)]:gap-3">
+      <%= image_tag "logo_keepsakes.svg", alt: current_store.name, class: "w-44 sm:w-52 lg:landscape:w-44 xl:landscape:w-56 lg:landscape:[@media(max-height:820px)]:w-36" %>
+      <h1 class="font-serif text-h4 xl:landscape:text-h2 lg:landscape:[@media(max-height:820px)]:text-h4 text-balance">Something lovely <span class="block">is on its way</span></h1>
+      <p class="text-body-md lg:landscape:text-body xl:landscape:text-body-md lg:landscape:[@media(max-height:820px)]:text-body text-gray-700 max-w-lg">
         Dino pyjamas, personalised tops, door signs, taggies, tumblers and lots of other lovely goodies, made with care, love and attention by a one-person business. I'm busy getting everything ready, and I can't wait to share it with you.
       </p>
     </div>

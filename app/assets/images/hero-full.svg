@@ -85,12 +85,12 @@
   <rect width="1800" height="1000" filter="url(#linen)"/>
 
   <!-- greenery tucked at the edges -->
-  <use href="#sprig" transform="translate(560 170) rotate(-160) scale(1.1)" opacity="0.9"/>
-  <use href="#sprig" transform="translate(1250 880) rotate(-15) scale(1.05)" opacity="0.9"/>
+  <use href="#sprig" transform="translate(560 150) rotate(-160) scale(1.1)" opacity="0.9"/>
+  <use href="#sprig" transform="translate(1255 830) rotate(-15) scale(1.05)" opacity="0.9"/>
   <use href="#sprig" transform="translate(30 590) rotate(-80) scale(0.9)" opacity="0.85"/>
 
   <!-- ===== Dino pyjamas (top-left) ===== -->
-  <g filter="url(#shadow)" transform="translate(0 50)">
+  <g filter="url(#shadow)" transform="translate(0 25)">
     <!-- bottoms, tucked under -->
     <g transform="translate(470 340) rotate(14)">
       <path d="M-105 -150 L105 -150 L124 168 L28 174 L0 -30 L-28 174 L-124 168 Z" fill="url(#dinoPrint)"/>
@@ -110,7 +110,7 @@
   </g>
 
   <!-- ===== Personalised kids top (top-right) ===== -->
-  <g filter="url(#shadow)" transform="translate(1510 330) rotate(6)">
+  <g filter="url(#shadow)" transform="translate(1510 290) rotate(6)">
     <path d="M-60 -166 Q0 -120 60 -166 L170 -122 L232 -12 L160 26 L130 -18 L130 172 Q0 184 -130 172 L-130 -18 L-160 26 L-232 -12 L-170 -122 Z" fill="#566475"/>
     <path d="M-60 -166 Q0 -120 60 -166" fill="none" stroke="#465361" stroke-width="14" stroke-linecap="round"/>
     <path d="M160 26 L232 -12 L238 2 L166 40 Z M-160 26 L-232 -12 L-238 2 L-166 40 Z" fill="#465361"/>
@@ -128,7 +128,7 @@
   </g>
 
   <!-- ===== Personalised door sign (bottom-left) ===== -->
-  <g filter="url(#shadow)" transform="translate(290 765) rotate(-4)">
+  <g filter="url(#shadow)" transform="translate(290 715) rotate(-4)">
     <path d="M-150 -40 Q-130 -200 0 -185 Q130 -200 150 -40" fill="none" stroke="#B89A72" stroke-width="5" stroke-linecap="round"/>
     <path d="M-150 -40 Q-130 -200 0 -185 Q130 -200 150 -40" fill="none" stroke="#8E7352" stroke-width="5" stroke-dasharray="3 9" stroke-linecap="round"/>
     <circle r="160" fill="url(#wood)"/>
@@ -150,7 +150,7 @@
   </g>
 
   <!-- ===== Kids tumbler (bottom-centre, lying on its side) ===== -->
-  <g filter="url(#shadow)" transform="translate(900 885) rotate(-7)">
+  <g filter="url(#shadow)" transform="translate(900 800) rotate(-7)">
     <path d="M-150 -30 L-210 -82" stroke="#F7F1E6" stroke-width="14" stroke-linecap="round"/>
     <path d="M-150 -30 L-210 -82" stroke="#78D5D7" stroke-width="14" stroke-linecap="round" stroke-dasharray="10 10"/>
     <path d="M-160 -58 L-120 -62 L-120 62 L-160 58 Q-172 0 -160 -58 Z" fill="#465361"/>
@@ -162,7 +162,7 @@
   </g>
 
   <!-- ===== Taggie comforter (bottom-right) ===== -->
-  <g filter="url(#shadow)" transform="translate(1500 720) rotate(10)">
+  <g filter="url(#shadow)" transform="translate(1500 675) rotate(10)">
     <!-- ribbon tags around the edge -->
     <g>
       <rect x="-118" y="-196" width="30" height="50" rx="9" fill="#D9B66A"/>
@@ -198,11 +198,11 @@
 
   <!-- a couple of wooden blocks, for scale and a bit of play -->
   <g filter="url(#shadow)">
-    <g transform="translate(1180 905) rotate(12)">
+    <g transform="translate(1180 825) rotate(12)">
       <rect x="-38" y="-38" width="76" height="76" rx="8" fill="url(#wood)"/>
       <text x="0" y="20" text-anchor="middle" font-family="Georgia,'DejaVu Serif',serif" font-weight="bold" font-size="54" fill="#17748A">F</text>
     </g>
-    <g transform="translate(640 95) rotate(-18)">
+    <g transform="translate(640 125) rotate(-18)">
       <rect x="-32" y="-32" width="64" height="64" rx="7" fill="url(#wood)"/>
       <text x="0" y="17" text-anchor="middle" font-family="Georgia,'DejaVu Serif',serif" font-weight="bold" font-size="46" fill="#D9B66A" stroke="#A97F52" stroke-width="1">K</text>
     </g>

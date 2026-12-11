@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  mount SolidusStripe::Engine, at: "/solidus_stripe"
   # With alpha features off, products are edited on the legacy (solidus_backend)
   # page, but solidus_admin also defines PATCH/PUT /admin/products/:id. Its
   # update only accepts taxon_ids/option_type_ids as arrays, while the legacy

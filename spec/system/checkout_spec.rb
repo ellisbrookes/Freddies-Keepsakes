@@ -253,7 +253,8 @@ RSpec.describe 'Checkout', :js, type: :system do
     it "redirects to payment page" do
       visit checkout_state_path(:delivery)
       save_and_continue
-      choose "Credit Card"
+      # The only way to pay, so it's preselected and its radio is hidden.
+      expect(page).to have_checked_field("Credit Card", visible: :all)
       fill_in "Card Number", with: '123'
       fill_in "Expiration", with: '04 / 20'
       fill_in "Card Code", with: '123'
@@ -329,7 +330,7 @@ RSpec.describe 'Checkout', :js, type: :system do
     it "allows the user to complete checkout using only store credit as the payment source" do
       visit checkout_state_path(:payment)
 
-      expect(page).to have_content("Your order is fully covered by store credits, no additional payment method is required.")
+      expect(page).to have_content("Your order is fully covered by store credit, so no other payment is needed.")
       expect(page).not_to match(/\bCheck\b/)
       expect(page).not_to match(/\bCredit Card\b/)
 

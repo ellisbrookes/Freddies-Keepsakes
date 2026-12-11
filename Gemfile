@@ -92,3 +92,5 @@ group :development, :test do
 end
 
 gem "solidus_admin", ">= 0.2"
+
+gem "solidus_stripe", "~> 5.0"

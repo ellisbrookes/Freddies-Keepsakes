@@ -1,0 +1,11 @@
+xml.instruct! :xml, version: "1.0", encoding: "UTF-8"
+xml.urlset xmlns: "http://www.sitemaps.org/schemas/sitemap/0.9" do
+  @urls.each do |entry|
+    xml.url do
+      xml.loc site_url(entry[:path])
+      xml.lastmod entry[:lastmod].to_date.iso8601 if entry[:lastmod]
+      xml.changefreq entry[:changefreq] if entry[:changefreq]
+      xml.priority entry[:priority]
+    end
+  end
+end

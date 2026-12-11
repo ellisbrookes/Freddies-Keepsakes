@@ -14,15 +14,58 @@ RSpec.describe "Coming soon page", type: :request do
       ENV["COMING_SOON"] = previous
     end
 
-    [ "/", "/store", "/products", "/contact" ].each do |path|
+    [ "/", "/store", "/products", "/t/clothing" ].each do |path|
       it "shows the coming soon page at #{path}" do
         get path
 
         expect(response).to have_http_status(:ok)
         expect(response).to render_template("coming_soon/show", layout: "layouts/coming_soon")
-        expect(response.body).to include('name="robots" content="noindex"')
+        expect(response.body).not_to include("noindex")
+        expect(response.body).to include(%(<link rel="canonical" href="http://www.example.com/">))
         expect(response.body).not_to include(%(href="#{cart_path}"))
       end
+    end
+
+    it "links to the contact form with the pre-order topic" do
+      get "/"
+
+      link = Nokogiri::HTML(response.body).at_css('a[href^="/contact"]')
+      expect(link.text.squish).to eq("Get in touch to pre-order")
+      expect(link["href"]).to eq("/contact?topic=A+pre-order#contact-form")
+    end
+
+    it "keeps the contact form open, with the pre-order topic picked" do
+      get "/contact", params: { topic: "A pre-order" }
+
+      expect(response).to have_http_status(:ok)
+      expect(response).to render_template("pages/contact", layout: "layouts/coming_soon_page")
+      page = Nokogiri::HTML(response.body)
+      expect(page.at_css('input[type="radio"][value="A pre-order"]')["checked"]).to be_present
+      expect(page.at_css('a[href="/cart"]')).to be_nil
+    end
+
+    it "ignores a topic that isn't one of the choices" do
+      get "/contact", params: { topic: "<script>" }
+
+      expect(Nokogiri::HTML(response.body).css('input[type="radio"][checked]')).to be_empty
+    end
+
+    it "keeps the policy pages open and links them from the footer" do
+      get "/privacy-policy"
+
+      expect(response).to have_http_status(:ok)
+      expect(response).to render_template("pages/privacy_policy", layout: "layouts/coming_soon_page")
+      footer_links = Nokogiri::HTML(response.body).css("footer a").map { |a| a["href"] }
+      expect(footer_links).to include("/contact", "/delivery", "/returns", "/terms")
+    end
+
+    it "sends pre-order messages from the contact form" do
+      expect {
+        post "/contact", params: { contact_message: { name: "Sarah", email: "sarah@example.com", topic: "A pre-order",
+          message: "I'd love to pre-order the dino pyjamas.", website: "" } }
+      }.to have_enqueued_mail(ContactMailer, :new_message)
+
+      expect(response).to redirect_to("/contact#contact-form")
     end
 
     it "keeps the health check and sign-in working" do

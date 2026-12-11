@@ -2,6 +2,8 @@
 
 # Handles the contact form on /contact (app/views/pages/contact.html.erb).
 class ContactMessagesController < StoreController
+  open_during_coming_soon
+
   rate_limit to: 5, within: 10.minutes, only: :create,
     with: -> { redirect_to contact_page_path(anchor: "contact-form"), alert: "You've sent a few messages in a short time. Please try again in a few minutes." }
 

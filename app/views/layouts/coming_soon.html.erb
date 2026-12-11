@@ -2,10 +2,17 @@
 <html lang="<%= I18n.locale %>">
   <head>
     <meta charset="utf-8">
-    <title><%= current_store.name %> · Coming soon</title>
+    <%
+      seo_title = "#{current_store.name} · Personalised gifts, made with love"
+      seo_description = "Dino pyjamas, personalised tops, door signs, taggies, tumblers and lots of other lovely personalised goodies, handmade by a one-person business. Coming soon."
+    %>
+    <title><%= seo_title %></title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Dino pyjamas, personalised tops, door signs, taggies, tumblers and lots of other lovely goodies, made with love. Coming soon.">
-    <meta name="robots" content="noindex">
+    <meta name="description" content="<%= seo_description %>">
+    <%# Indexable, so the shop shows up when people search for it. Every shop URL shows this page while it's on, so they all point Google at the homepage. %>
+    <link rel="canonical" href="<%= site_url %>">
+    <%= social_meta_tags(title: seo_title, description: seo_description, url: site_url) %>
+    <%= site_structured_data(current_store) %>
     <%= csrf_meta_tags %>
 
     <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>

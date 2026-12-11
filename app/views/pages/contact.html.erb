@@ -2,6 +2,6 @@
   <p>Whether you're looking for the perfect gift, a special treat for yourself or something completely unique, I'd love to hear from you and help bring your ideas to life.</p>
 
   <div class="not-prose mt-10">
-    <%= render "pages/contact_form", contact_message: @contact_message || ContactMessage.new %>
+    <%= render "pages/contact_form", contact_message: @contact_message || ContactMessage.new(topic: params[:topic].presence_in(ContactMessage::TOPICS)) %>
   </div>
 <% end %>

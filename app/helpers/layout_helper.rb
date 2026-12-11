@@ -25,9 +25,11 @@ module LayoutHelper
       collection_actions.include?(request.params["action"])
     href += "/" if trailing_slash
 
-    query_params = params.select do |key, value|
+    # Only the real query string: route defaults (e.g. the info pages' page: slug)
+    # would otherwise look like a ?page= pagination parameter.
+    query_params = request.query_parameters.select do |key, value|
       value.present? && allowed_parameters.include?(key.to_sym)
-    end.to_unsafe_h
+    end
 
     href += "?#{query_params.to_query}" if query_params.present?
 

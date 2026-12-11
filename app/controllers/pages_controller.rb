@@ -3,6 +3,8 @@
 # Simple content pages linked from the footer (policies, help, etc.).
 # Each page's content lives in app/views/pages/<template>.html.erb.
 class PagesController < StoreController
+  open_during_coming_soon
+
   PAGES = {
     "contact" => { title: "Contact Us", template: "pages/contact" },
     "delivery" => { title: "Delivery Information", template: "pages/delivery" },

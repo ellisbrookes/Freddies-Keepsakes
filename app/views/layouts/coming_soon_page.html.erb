@@ -1,0 +1,47 @@
+<%# The contact and policy pages while coming-soon mode is on (ComingSoon.open_during_coming_soon):
+    the shop's header and footer would link to pages that only show the coming-soon page, so this
+    layout has just the logo back to the homepage and links to the other open pages. %>
+<!doctype html>
+<html lang="<%= I18n.locale %>">
+  <head>
+    <meta charset="utf-8">
+    <title><%= [@title, current_store.name].compact.join(" · ") %></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <%= simple_canonical_tag(host: URI(site_base_url).host) %>
+    <%= csrf_meta_tags %>
+
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag 'solidus_starter_frontend', media: 'screen' %>
+
+    <%= favicon_link_tag '/favicon.png', rel: 'icon', type: 'image/png' %>
+    <%= favicon_link_tag '/apple-touch-icon.png', rel: 'apple-touch-icon', type: 'image/png' %>
+    <meta name="theme-color" content="#F4EEE4">
+  </head>
+
+  <body class="bg-sand text-brand-slate-deep">
+    <div class="flex min-h-svh flex-col">
+      <header class="border-b border-brand-slate/10">
+        <div class="wrapper flex items-center justify-between gap-4 py-4">
+          <%= link_to root_path, title: current_store.name do %>
+            <%= image_tag "logo_keepsakes_horizontal.svg", alt: current_store.name, class: "h-12 w-auto" %>
+          <% end %>
+          <%= link_to "← Back to the homepage", root_path, class: "text-body-sm text-gray-700 transition-colors hover:text-accent-600" %>
+        </div>
+      </header>
+
+      <main class="flex-1">
+        <% flash_messages(ignore_types: :contact_sent) %>
+        <%= yield %>
+      </main>
+
+      <footer class="mt-16 rounded-t-2xl bg-[#EAE1D2] py-8">
+        <nav class="wrapper flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-body-sm text-gray-700" aria-label="Information">
+          <% PagesController::PAGES.each do |slug, page| %>
+            <%= link_to page[:title], "/#{slug}", class: "transition-colors hover:text-accent-600" %>
+          <% end %>
+        </nav>
+        <p class="mt-4 text-center text-body-xs text-gray-500">&copy; <%= Date.current.year %> <%= current_store.name %></p>
+      </footer>
+    </div>
+  </body>
+</html>

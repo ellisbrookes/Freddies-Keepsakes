@@ -1,55 +1,30 @@
-<%# Shown instead of the shop while COMING_SOON=true (see ComingSoon concern). %>
-<div class="relative isolate min-h-svh overflow-hidden bg-gradient-to-tr from-brand-slate-deep via-brand-slate-dark to-brand-slate">
-  <%# Soft glows in the brand's gold and teal %>
-  <div aria-hidden="true" class="pointer-events-none absolute -z-10 -top-40 -right-32 h-[28rem] w-[28rem] rounded-full bg-brand-gold/10 blur-3xl"></div>
-  <div aria-hidden="true" class="pointer-events-none absolute -z-10 -bottom-48 -left-32 h-[32rem] w-[32rem] rounded-full bg-brand-teal/15 blur-3xl"></div>
+<%# Shown instead of the shop while COMING_SOON=true (see ComingSoon concern).
+    On landscape screens 992px+ the illustration fills the whole window (hero-full is shaped like a
+    typical screen, so object-cover crops little) with the text in its clear middle. On phones,
+    tablets and portrait screens the illustration sits on top and the text fills the rest. %>
+<div class="relative flex min-h-svh flex-col bg-[#EFE7DA] text-brand-slate-deep">
+  <main class="relative flex flex-1 flex-col lg:landscape:items-center lg:landscape:justify-center lg:landscape:overflow-hidden">
+    <picture class="block lg:landscape:absolute lg:landscape:inset-0">
+      <source media="(min-width: 992px) and (orientation: landscape)" srcset="<%= image_path("hero-full.webp") %>" type="image/webp">
+      <source media="(min-width: 992px) and (orientation: landscape)" srcset="<%= image_path("hero-full.jpg") %>">
+      <source srcset="<%= image_path("hero.webp") %>" type="image/webp">
+      <%= image_tag "hero.jpg",
+            alt: "Dino pyjamas, a personalised kids top, a door sign, a taggie comforter and a tumbler",
+            width: 2400, height: 1350, fetchpriority: "high",
+            class: "block w-full h-auto lg:landscape:h-full lg:landscape:object-cover" %>
+    </picture>
 
-  <div class="wrapper grid min-h-svh grid-rows-[1fr_auto]">
-    <main class="grid-container items-center gap-y-16 py-12 md:py-20">
-      <div class="col-span-full md:col-span-6 lg:col-span-6 flex flex-col items-center text-center md:items-start md:text-left gap-7">
-        <%= image_tag "logo_keepsakes.svg", alt: current_store.name, class: "w-56 md:w-64" %>
+    <%# On wide screens the text is held between the top items and the tumbler (6%–70% of the height), and shrinks on short windows so it never touches the tumbler. %>
+    <div class="relative flex flex-1 flex-col items-center justify-center gap-5 px-5 py-10 text-center lg:landscape:absolute lg:landscape:inset-x-0 lg:landscape:top-[6%] lg:landscape:bottom-[30%] lg:landscape:mx-auto lg:landscape:max-w-[34%] lg:landscape:p-0 lg:landscape:[@media(max-height:820px)]:gap-3">
+      <%= image_tag "logo_keepsakes.svg", alt: current_store.name, class: "w-44 sm:w-52 lg:landscape:w-44 xl:landscape:w-56 lg:landscape:[@media(max-height:820px)]:w-36" %>
+      <h1 class="font-serif text-h4 xl:landscape:text-h2 lg:landscape:[@media(max-height:820px)]:text-h4 text-balance">Something lovely <span class="block">is on its way</span></h1>
+      <p class="text-body-md lg:landscape:text-body xl:landscape:text-body-md lg:landscape:[@media(max-height:820px)]:text-body text-gray-700 max-w-lg">
+        Dino pyjamas, personalised tops, door signs, taggies, tumblers and lots of other lovely goodies, made with care, love and attention by a one-person business. I'm busy getting everything ready, and I can't wait to share it with you.
+      </p>
+    </div>
+  </main>
 
-        <p class="inline-flex items-center gap-2 rounded-full border border-brand-gold/40 bg-white/5 px-4 py-2 text-eyebrow uppercase font-sans-md text-brand-gold">
-          <span class="relative flex h-2 w-2">
-            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-gold opacity-60 motion-reduce:animate-none"></span>
-            <span class="relative inline-flex h-2 w-2 rounded-full bg-brand-gold"></span>
-          </span>
-          Coming soon
-        </p>
-
-        <h1 class="font-serif text-h4 md:text-h2 text-balance">Something lovely is on its way</h1>
-
-        <p class="text-body-md leading-relaxed text-white/80 max-w-lg">
-          Personalised tops, jumpers, cups and lots of other lovely goodies, made with care, love and attention by a one-person business. I'm busy getting everything ready, and I can't wait to share it with you.
-        </p>
-
-        <ul class="flex flex-wrap justify-center md:justify-start gap-3 text-body-sm text-white/80">
-          <% ["Tops", "Jumpers", "Cups", "& lots more"].each do |item| %>
-            <li class="rounded-full bg-white/10 px-4 py-2"><%= item %></li>
-          <% end %>
-        </ul>
-
-        <p class="font-serif text-body-md text-brand-gold-light">Thank you for stopping by ❤️</p>
-
-        <div class="text-white/80">
-          <%= render "shared/social_icons" %>
-        </div>
-      </div>
-
-      <div class="col-span-full md:col-span-5 md:col-start-8">
-        <figure class="relative mx-auto max-w-72 sm:max-w-sm md:max-w-none">
-          <div aria-hidden="true" class="absolute -inset-3 rounded-[2rem] border border-brand-gold/30 rotate-2"></div>
-          <%= image_tag "maker.jpg", alt: "The face behind #{current_store.name}", class: "relative aspect-4/5 w-full rounded-3xl object-cover object-[50%_15%] shadow-2xl" %>
-          <figcaption class="absolute -bottom-5 left-1/2 -translate-x-1/2 md:left-6 md:translate-x-0 flex w-max items-center gap-3 whitespace-nowrap rounded-full bg-sand px-5 py-3 text-body-sm font-sans-md text-brand-slate-deep shadow-lg">
-            <%= image_tag "logo_mark.png", alt: "", class: "h-7 w-7" %>
-            Handmade, just for you
-          </figcaption>
-        </figure>
-      </div>
-    </main>
-
-    <footer class="border-t border-white/10 py-6 text-center text-body-xs text-white/50">
-      &copy; <%= Date.current.year %> <%= current_store.name %>
-    </footer>
-  </div>
+  <footer class="py-4 text-center text-body-xs text-gray-500 lg:landscape:absolute lg:landscape:bottom-0 lg:landscape:right-0 lg:landscape:px-6">
+    &copy; <%= Date.current.year %> <%= current_store.name %>
+  </footer>
 </div>

@@ -15,28 +15,31 @@ $fk-gold-light: #EAD49A;
 $fk-accent-600: #17748A;
 $fk-accent-700: #115C6F;
 $fk-ink: #28313B;
-$fk-sand: #F2F4F7;
-$fk-muted-on-slate: #BAC4CF;
+$fk-sand: #F4EEE4;
+$fk-linen: #EAE1D2;
+$fk-muted: #616161;
+$fk-line: rgba(46, 56, 67, 0.1);
+$fk-tint: rgba(46, 56, 67, 0.06);
 
 $color-dark: $fk-ink;
 $color-primary: $fk-accent-600;
 
-// Slate sidebar with gold active item, like the storefront header
-$color-sidebar-bg: $fk-slate-deep;
-$color-sidebar-border: $fk-slate-deep;
-$color-navbar: $fk-sand;
-$color-navbar-bg: $fk-slate-deep;
-$color-navbar-active: $fk-gold-light;
-$color-navbar-active-bg: rgba(255, 255, 255, 0.1);
-$color-navbar-submenu: $fk-muted-on-slate;
-$color-navbar-submenu-bg: $fk-slate-deep;
-$color-navbar-submenu-active: $fk-gold-light;
-$color-navbar-footer: $fk-sand;
-$color-navbar-footer-bg: $fk-slate-deep;
-$color-navbar-footer-active: $fk-gold-light;
-$color-icon-navbar: $fk-muted-on-slate;
-$color-navbar-hover-bg: $fk-slate-dark;
-$color-navbar-hover: $fk-gold-light;
+// Linen sidebar with teal active item, like the storefront header and footer
+$color-sidebar-bg: $fk-linen;
+$color-sidebar-border: $fk-line;
+$color-navbar: $fk-ink;
+$color-navbar-bg: $fk-linen;
+$color-navbar-active: $fk-accent-600;
+$color-navbar-active-bg: rgba(255, 255, 255, 0.6);
+$color-navbar-submenu: $fk-muted;
+$color-navbar-submenu-bg: $fk-linen;
+$color-navbar-submenu-active: $fk-accent-600;
+$color-navbar-footer: $fk-ink;
+$color-navbar-footer-bg: $fk-linen;
+$color-navbar-footer-active: $fk-accent-600;
+$color-icon-navbar: $fk-muted;
+$color-navbar-hover-bg: $fk-tint;
+$color-navbar-hover: $fk-accent-600;
 
 $color-tab-active: $fk-accent-600;
 $pagination-color: $fk-accent-600;
@@ -54,52 +57,53 @@ $link-hover-color: $fk-accent-700;
 @import "spree/backend/themes/solidus_admin/tables";
 
 // The legacy sidebar hard-codes Solidus greys, so recolour it directly to
-// match the slate sidebar in the new admin. The account pop-up stays white.
+// match the linen sidebar in the new admin. The account pop-up stays white.
 .solidus-admin--nav {
-  background-color: $fk-slate-deep;
-  border-right-color: $fk-slate-deep;
-  color: $fk-sand;
+  background-color: $fk-linen;
+  border-right-color: $fk-line;
+  color: $fk-ink;
 
   &--logo img {
     max-height: 48px;
   }
 
   &--store-link {
-    border-color: $fk-slate-dark;
+    border-color: $fk-line;
 
-    &--name { color: $fk-sand; }
-    &--url { color: $fk-muted-on-slate; }
-    svg { fill: $fk-muted-on-slate; }
+    &--name { color: $fk-ink; }
+    &--url { color: $fk-muted; }
+    svg { fill: $fk-muted; }
   }
 
   &--menu {
     li > a,
     li > label {
-      color: $fk-sand;
+      color: $fk-ink;
     }
 
     ul li a {
-      color: $fk-muted-on-slate;
+      color: $fk-muted;
     }
 
     li.selected > a {
-      background: rgba(255, 255, 255, 0.1);
-      color: $fk-gold-light;
+      background: rgba(255, 255, 255, 0.6);
+      color: $fk-accent-600;
+      font-weight: 600;
     }
 
     li:not(.selected):hover > a,
     li:not(.selected):hover > label {
-      background: rgba(255, 255, 255, 0.08);
-      color: $fk-gold-light;
+      background: $fk-tint;
+      color: $fk-accent-600;
     }
   }
 
   &--footer summary {
-    color: $fk-sand;
+    color: $fk-ink;
 
     &:hover,
     [open] > & {
-      background-color: rgba(255, 255, 255, 0.08);
+      background-color: $fk-tint;
     }
 
     svg {

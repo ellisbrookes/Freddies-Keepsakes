@@ -10,7 +10,7 @@
 <% if social_links.any? %>
   <div class="flex justify-center items-center gap-x-6">
     <% social_links.each do |name, link| %>
-      <%= link_to link[:url], target: "_blank", rel: "noopener", title: name, class: "transition-colors duration-200 hover:text-brand-gold-light" do %>
+      <%= link_to link[:url], target: "_blank", rel: "noopener", title: name, class: "transition-colors duration-200 hover:text-accent-600 dark:hover:text-accent-300" do %>
         <span class="sr-only"><%= name %></span>
         <svg class="w-6 h-6 fill-current" aria-hidden="true">
           <use xlink:href="<%= image_path('remixicon.symbol.svg') %>#<%= link[:icon] %>"></use>

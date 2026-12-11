@@ -1,0 +1,86 @@
+<%#
+  Contact form on /contact: a linen card like the landing page's closing section.
+  Posts to ContactMessagesController, which emails the shop's mailbox.
+%>
+<%
+  field_class = "block w-full rounded-xl border border-brand-slate/15 bg-white/80 px-4 py-3 text-body text-brand-slate-deep shadow-xs transition placeholder:text-gray-500 hover:border-brand-slate/30 focus:border-accent-600 focus:bg-white focus:outline-hidden focus:ring-4 focus:ring-accent-600/15 dark:border-white/15 dark:bg-white/5 dark:text-sand dark:placeholder:text-gray-400 dark:hover:border-white/30 dark:focus:border-accent-300 dark:focus:bg-white/10 dark:focus:ring-accent-300/20"
+  error_field_class = "!border-[#B4442F] dark:!border-[#E8917F]"
+  label_class = "mb-2 block text-body-sm font-sans-md text-brand-slate-deep dark:text-sand"
+  errors = contact_message.errors
+%>
+<section id="contact-form" class="relative scroll-mt-24 overflow-hidden rounded-2xl bg-[radial-gradient(ellipse_at_top,#F7F1E6,#EDE4D5)] px-6 py-10 text-brand-slate-deep shadow-xs sm:px-10 sm:py-12 dark:bg-[radial-gradient(ellipse_at_top,#36414D,#262E37)] dark:text-sand dark:ring-1 dark:ring-white/10">
+  <%= image_tag "closing-right.svg", alt: "", loading: "lazy", class: "pointer-events-none absolute top-0 right-0 w-24 opacity-60 sm:w-32" %>
+
+  <% if flash[:contact_sent] %>
+    <div class="relative flex flex-col items-center gap-4 py-6 text-center" role="status">
+      <div class="flex h-14 w-14 rotate-3 items-center justify-center rounded-lg bg-gradient-to-br from-[#E2C29B] to-[#C99D6E] text-h5 text-accent-600 shadow-md" aria-hidden="true">✓</div>
+      <h2 class="font-serif text-h4">Thank you, your message is on its way</h2>
+      <p class="max-w-md text-body-md text-gray-700 dark:text-gray-200">I'll read it as soon as I can and reply to the email address you gave me.</p>
+      <%= link_to "Send another message", contact_page_path(anchor: "contact-form"), class: "mt-2 text-body-sm font-sans-md text-accent-600 underline underline-offset-4 hover:text-accent-700 dark:text-accent-300" %>
+    </div>
+  <% else %>
+    <div class="relative">
+      <p class="text-eyebrow uppercase font-sans-md text-accent-600 dark:text-accent-300">Send me a message</p>
+      <h2 class="mt-2 font-serif text-h4 md:text-h3">Let's make something lovely</h2>
+
+      <% if errors.any? %>
+        <div class="mt-6 rounded-xl border border-[#B4442F]/30 bg-[#FBEAE5] px-4 py-3 text-body-sm text-[#862219] dark:border-[#E8917F]/40 dark:bg-[#E8917F]/10 dark:text-[#F3C2B6]" role="alert">
+          Please check the <%= errors.attribute_names.size == 1 ? "highlighted box" : "highlighted boxes" %> below.
+        </div>
+      <% end %>
+
+      <%= form_with model: contact_message, url: contact_messages_path(anchor: "contact-form"), scope: :contact_message, class: "mt-8 space-y-6", html: { novalidate: true }, data: { turbo: false } do |f| %>
+        <%# novalidate: skip the browser's own grey pop-ups so every missing box gets the friendly message below instead. %>
+        <div class="grid gap-6 sm:grid-cols-2">
+          <div>
+            <%= f.label :name, "Your name", class: label_class %>
+            <%= f.text_field :name, autocomplete: "name", maxlength: 100, class: [field_class, (error_field_class if errors[:name].any?)], aria: { required: true, invalid: errors[:name].any?, describedby: ("contact_name_error" if errors[:name].any?) } %>
+            <% if errors[:name].any? %><p id="contact_name_error" class="mt-1.5 text-body-xs text-[#B4442F] dark:text-[#E8917F]">Please tell me your name.</p><% end %>
+          </div>
+          <div>
+            <%= f.label :email, "Email address", class: label_class %>
+            <%= f.email_field :email, autocomplete: "email", maxlength: 254, placeholder: "name@example.com", class: [field_class, (error_field_class if errors[:email].any?)], aria: { required: true, invalid: errors[:email].any?, describedby: ("contact_email_error" if errors[:email].any?) } %>
+            <% if errors[:email].any? %><p id="contact_email_error" class="mt-1.5 text-body-xs text-[#B4442F] dark:text-[#E8917F]">Please enter an email address I can reply to.</p><% end %>
+          </div>
+        </div>
+
+        <fieldset aria-describedby="<%= "contact_topic_error" if errors[:topic].any? %>">
+          <legend class="<%= label_class %>">What's it about?</legend>
+          <div class="flex flex-wrap gap-2.5">
+            <% ContactMessage::TOPICS.each do |topic| %>
+              <label class="group cursor-pointer">
+                <%= f.radio_button :topic, topic, class: "peer sr-only" %>
+                <span class="inline-flex items-center rounded-full border border-brand-slate/15 bg-white/70 px-4 py-2 text-body-sm text-brand-slate-deep shadow-xs transition hover:border-accent-600/50 peer-checked:border-accent-600 peer-checked:bg-accent-600 peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-accent-600/25 dark:border-white/15 dark:bg-white/5 dark:text-sand dark:peer-checked:border-accent-300 dark:peer-checked:bg-accent-300 dark:peer-checked:text-brand-slate-deep <%= error_field_class if errors[:topic].any? %>"><%= topic %></span>
+              </label>
+            <% end %>
+          </div>
+          <% if errors[:topic].any? %><p id="contact_topic_error" class="mt-1.5 text-body-xs text-[#B4442F] dark:text-[#E8917F]">Please choose what your message is about.</p><% end %>
+        </fieldset>
+
+        <div>
+          <%= f.label :order_number, class: label_class do %>Order number <span class="font-sans text-gray-500 dark:text-gray-400">(if you have one)</span><% end %>
+          <%= f.text_field :order_number, maxlength: 30, placeholder: "e.g. R123456789", class: [field_class, "sm:max-w-xs"] %>
+        </div>
+
+        <div>
+          <%= f.label :message, "Your message", class: label_class %>
+          <%= f.text_area :message, rows: 6, maxlength: 5000, placeholder: "Tell me what you have in mind: names, colours, dates, anything that helps.", class: [field_class, "resize-y", (error_field_class if errors[:message].any?)], aria: { required: true, invalid: errors[:message].any?, describedby: ("contact_message_error" if errors[:message].any?) } %>
+          <% if errors[:message].any? %><p id="contact_message_error" class="mt-1.5 text-body-xs text-[#B4442F] dark:text-[#E8917F]">Please write a message of at least 10 characters.</p><% end %>
+        </div>
+
+        <%# Honeypot: hidden from people and screen readers, so only bots fill it in. %>
+        <div class="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true">
+          <%= f.label :website, "Leave this empty" %>
+          <%= f.text_field :website, tabindex: -1, autocomplete: "off" %>
+        </div>
+
+        <div class="flex flex-col-reverse items-start gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
+          <p class="text-body-xs text-gray-600 dark:text-gray-300">Your details are only used to reply to you. See the <%= link_to "privacy policy", privacy_policy_page_path, class: "underline underline-offset-2 hover:text-accent-600 dark:hover:text-accent-300" %>.</p>
+          <%= f.button type: "submit", class: "inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full bg-accent-600 px-8 py-3.5 text-body-sm font-bold uppercase leading-none tracking-wide text-white shadow-md transition-colors duration-200 hover:bg-accent-700 focus:outline-hidden focus-visible:ring-4 focus-visible:ring-accent-600/30 sm:w-auto dark:bg-accent-300 dark:text-brand-slate-deep dark:hover:bg-accent-200" do %>
+            Send message
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</section>

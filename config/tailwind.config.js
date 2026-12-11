@@ -83,7 +83,8 @@ module.exports = {
         primary: '#17748A',
         black: '#28313B',          // slate ink (also the dark-mode background)
         'light-black': '#38434F',
-        sand: '#F2F4F7',           // cool light grey page background
+        sand: '#F4EEE4',           // warm linen page background, matches the hero illustration
+        cream: '#FBF8F2',          // lighter linen for alternating sections
         pink: '#F6D7E2',
         seafoam: '#C1E0DE',
         plum: '#3A0E31',

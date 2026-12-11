@@ -38,9 +38,8 @@
           wrapper_classes: 'wrapper mt-4',
           order: @order
         ) %>
-        <% if flash_messages.present? %>
-          <%= flash_messages %>
-        <% end %>
+        <%# flash_messages writes the messages as a side effect. contact_sent is shown by the contact form itself. %>
+        <% flash_messages(ignore_types: :contact_sent) %>
         <%= yield %>
       </main>
       <%= render 'layouts/footer' %>

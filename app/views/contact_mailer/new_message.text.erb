@@ -1,0 +1,11 @@
+New message from the contact form on <%= @store.name %>.
+Reply to this email to answer <%= @message.name %> directly.
+
+Name:   <%= @message.name %>
+Email:  <%= @message.email %>
+Topic:  <%= @message.topic %>
+<% if @message.order_number.present? -%>
+Order:  <%= @message.order_number %>
+<% end -%>
+
+<%= @message.message %>

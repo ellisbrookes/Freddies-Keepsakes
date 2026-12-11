@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" width="360" height="300">
+  <defs>
+    <!-- slight hand-drawn wobble so edges aren't perfectly machine-smooth -->
+    <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4"/>
+    </filter>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4" result="w"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="9"/>
+      <feOffset dx="6" dy="12" result="b"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.18"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="w"/></feMerge>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="3"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 0.10"/></feComponentTransfer>
+    </filter>
+    <filter id="linen">
+      <feTurbulence type="fractalNoise" baseFrequency="0.004 0.25" numOctaves="2" seed="11"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 0.07"/></feComponentTransfer>
+    </filter>
+
+    <radialGradient id="bg" cx="50%" cy="45%" r="75%">
+      <stop offset="0" stop-color="#F7F1E6"/>
+      <stop offset="1" stop-color="#E9DFCF"/>
+    </radialGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E2C29B"/>
+      <stop offset="1" stop-color="#C99D6E"/>
+    </linearGradient>
+    <linearGradient id="cup" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F0DDA8"/>
+      <stop offset="0.55" stop-color="#E3C67F"/>
+      <stop offset="1" stop-color="#CFAE63"/>
+    </linearGradient>
+
+    <!-- little dinosaur for the pyjama print -->
+    <symbol id="dino" viewBox="-14 -18 92 56" overflow="visible">
+      <path d="M-12 22 Q2 14 14 6 Q22 -6 38 -4 Q50 -2 54 8 L60 -2 Q63 -12 72 -10 Q78 -8 76 -2 Q74 3 67 3 L63 14 Q60 22 52 23 L52 32 L45 32 L44 24 L26 24 L25 32 L18 32 L18 22 Q4 24 -12 22 Z"/>
+      <path d="M20 2 l4 -9 l5 7 l4 -10 l5 9 l4 -8 l4 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+    </symbol>
+    <pattern id="dinoPrint" width="96" height="84" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+      <rect width="96" height="84" fill="#7FB5B2"/>
+      <use href="#dino" x="6" y="8" width="40" height="24" fill="#2E3843" color="#2E3843" opacity="0.85"/>
+      <use href="#dino" x="54" y="50" width="34" height="21" fill="#D9B66A" color="#D9B66A"/>
+      <circle cx="70" cy="18" r="2.4" fill="#F7F1E6" opacity="0.8"/>
+      <circle cx="22" cy="62" r="2" fill="#F7F1E6" opacity="0.8"/>
+    </pattern>
+    <pattern id="minky" width="22" height="22" patternUnits="userSpaceOnUse">
+      <rect width="22" height="22" fill="#F4EAD3"/>
+      <circle cx="6" cy="6" r="2.6" fill="#E6D3A8"/>
+      <circle cx="17" cy="17" r="2.6" fill="#E6D3A8"/>
+    </pattern>
+    <pattern id="stripe" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#FFFFFF"/>
+      <rect width="4" height="8" fill="#78D5D7"/>
+    </pattern>
+    <pattern id="gingham" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#FBF6EA"/>
+      <rect width="6" height="12" fill="#566475" opacity="0.35"/>
+      <rect width="12" height="6" fill="#566475" opacity="0.35"/>
+    </pattern>
+
+    <g id="leaf"><path d="M0 0 Q14 -14 30 -4 Q16 10 0 0 Z"/></g>
+    <g id="sprig">
+      <path d="M0 0 Q60 -40 140 -60" fill="none" stroke="#7E8F78" stroke-width="3" stroke-linecap="round"/>
+      <g fill="#93A68C">
+        <use href="#leaf" transform="translate(20 -12) rotate(-60)"/>
+        <use href="#leaf" transform="translate(26 -14) rotate(40)"/>
+        <use href="#leaf" transform="translate(55 -30) rotate(-70)"/>
+        <use href="#leaf" transform="translate(62 -32) rotate(25)"/>
+        <use href="#leaf" transform="translate(92 -45) rotate(-75)"/>
+        <use href="#leaf" transform="translate(100 -47) rotate(15)"/>
+        <use href="#leaf" transform="translate(136 -60) rotate(-20)"/>
+      </g>
+    </g>
+  </defs>
+  <use href="#sprig" transform="translate(360 0) rotate(145) scale(1.25)"/>
+  <g filter="url(#shadow)" transform="translate(95 75) rotate(10)">
+      <rect x="-36.0" y="-36.0" width="72" height="72" rx="8" fill="url(#wood)"/>
+      <text x="0" y="18" text-anchor="middle" font-family="Georgia,'DejaVu Serif',serif" font-weight="bold" font-size="50" fill="#17748A">F</text>
+    </g>
+  <g filter="url(#shadow)"><use href="#dino" x="150" y="150" width="140" height="84" fill="#78D5D7" color="#5FC0C3"/></g>
+  <polygon points="60.0,188.0 63.2,195.6 71.4,196.3 65.1,201.7 67.1,209.7 60.0,205.4 52.9,209.7 54.9,201.7 48.6,196.3 56.8,195.6" fill="#D9B66A" transform="rotate(-12 60 200)"/>
+  <polygon points="230.0,87.0 232.1,92.1 237.6,92.5 233.4,96.1 234.7,101.5 230.0,98.6 225.3,101.5 226.6,96.1 222.4,92.5 227.9,92.1" fill="#D9B66A" transform="rotate(6 230 95)"/>
+</svg>

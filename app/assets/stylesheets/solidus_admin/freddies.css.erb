@@ -2,8 +2,9 @@
  * Freddies Keepsakes theme for SolidusAdmin (/admin).
  *
  * Loads the admin's precompiled Tailwind build from the gem, then recolours it
- * with the storefront palette (config/tailwind.config.js): slate sidebar, teal
- * accent buttons and links, gold active nav item, Source Serif page titles.
+ * with the storefront palette (config/tailwind.config.js): linen page and sidebar
+ * like the shop's header and footer, teal buttons, links and active nav item,
+ * Source Serif page titles.
  * Registered as the "freddies" theme in config/initializers/solidus_admin.rb.
  *
  *= require solidus_admin/tailwind.css
@@ -27,8 +28,11 @@
   --fk-accent-700: #115C6F;
   --fk-accent-800: #0C4554;
   --fk-ink: #28313B;
-  --fk-sand: #F2F4F7;
-  --fk-muted-on-slate: #BAC4CF;
+  --fk-sand: #F4EEE4;
+  --fk-linen: #EAE1D2;
+  --fk-muted: #616161;
+  --fk-line: rgba(46, 56, 67, 0.1);
+  --fk-tint: rgba(46, 56, 67, 0.06);
 }
 
 /* ---------- Page ---------- */
@@ -83,55 +87,57 @@ body.bg-gray-15 {
 /*
  * The sidebar wrapper is body > div.flex > div.min-w-[240px]. Everything below is
  * scoped to the sidebar, and skips the white account pop-up menu inside it.
+ * Linen with ink text, matching the shop footer.
  */
 
 body > div.flex > div.min-w-\[240px\] {
-  background-color: var(--fk-slate-deep);
-  border-right-color: var(--fk-slate-deep);
+  background-color: var(--fk-linen);
+  border-right-color: var(--fk-line);
 }
 
 body > div.flex > div.min-w-\[240px\] nav.bg-gray-15 {
-  background-color: var(--fk-slate-deep);
+  background-color: var(--fk-linen);
 }
 
 body > div.flex > div.min-w-\[240px\] :is(.text-black, .text-gray-500, .text-gray-600):not(details ul, details ul *) {
-  color: var(--fk-sand);
+  color: var(--fk-ink);
 }
 
 body > div.flex > div.min-w-\[240px\] li li a.text-gray-600 {
-  color: var(--fk-muted-on-slate);
+  color: var(--fk-muted);
 }
 
 body > div.flex > div.min-w-\[240px\] .text-xs.text-gray-500 {
-  color: var(--fk-muted-on-slate);
+  color: var(--fk-muted);
 }
 
 body > div.flex > div.min-w-\[240px\] .border-gray-100:not(details ul) {
-  border-color: var(--fk-slate-dark);
+  border-color: var(--fk-line);
 }
 
 body > div.flex > div.min-w-\[240px\] .fill-gray-400 {
-  fill: var(--fk-muted-on-slate);
+  fill: var(--fk-slate);
 }
 
 /* Nav item hover */
 body > div.flex > div.min-w-\[240px\] :is(.hover\:bg-gray-50, .hover\:bg-gray-25):hover:not(details ul *),
 body > div.flex > div.min-w-\[240px\] details[open] > summary {
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: var(--fk-tint);
 }
 
 body > div.flex > div.min-w-\[240px\] .hover\:text-red-500:hover {
-  color: var(--fk-gold-light);
+  color: var(--fk-accent-600);
 }
 
 /* Current section / page */
 body > div.flex > div.min-w-\[240px\] nav li > a.text-red-600,
 body > div.flex > div.min-w-\[240px\] nav li > a[aria-current="page"] {
-  color: var(--fk-gold-light);
+  color: var(--fk-accent-600);
+  font-weight: 600;
 }
 
 body > div.flex > div.min-w-\[240px\] a.text-red-600.bg-gray-50 {
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.6);
 }
 
 /* Account avatar */
@@ -139,7 +145,7 @@ body > div.flex > div.min-w-\[240px\] summary .fill-yellow {
   fill: var(--fk-gold);
 }
 
-/* Full horizontal logo (teal + gold reads well on slate), larger than the stock 28px */
+/* Full horizontal logo, larger than the stock 28px */
 body > div.flex > div.min-w-\[240px\] nav > a:first-child img {
   max-height: 3rem;
 }

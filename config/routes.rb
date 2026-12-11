@@ -1,7 +1,20 @@
 Rails.application.routes.draw do
+  # With alpha features off, products are edited on the legacy (solidus_backend)
+  # page, but solidus_admin also defines PATCH/PUT /admin/products/:id. Its
+  # update only accepts taxon_ids/option_type_ids as arrays, while the legacy
+  # form sends them as a comma-separated string, so they were silently dropped.
+  # Send those saves to the legacy controller that matches the form.
+  legacy_product_update = ->(req) {
+    !SolidusAdmin::Config.enable_alpha_features? &&
+      (req.patch? || req.put?) &&
+      req.path.match?(%r{\A/admin/products/[^/]+\z}) &&
+      !req.path.match?(%r{\A/admin/products/(discontinue|activate)\z})
+  }
+
   mount SolidusAdmin::Engine, at: "/admin", constraints: ->(req) {
     req.cookies["solidus_admin"] != "false" &&
-    req.params["solidus_admin"] != "false"
+    req.params["solidus_admin"] != "false" &&
+    !legacy_product_update.call(req)
   }
   draw :storefront
   # This line mounts Solidus's routes at the root of your application.

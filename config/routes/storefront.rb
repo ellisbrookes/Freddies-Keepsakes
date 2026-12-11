@@ -49,6 +49,7 @@ get "/checkout/:state", to: "checkouts#edit", as: :checkout_state
 get "/checkout", to: "checkouts#edit", as: :checkout
 
 get "/orders/:id/token/:token" => "orders#show", as: :token_order
+get "/orders/:id/invoice", to: "orders#invoice", as: :order_invoice, defaults: { format: :pdf }
 
 resources :orders, only: :show do
   resources :coupon_codes, only: :create

@@ -13,6 +13,19 @@ en:
         instructions: "Your order has been cancelled. Here are the details for your records. If you didn't expect this, please get in touch and I'll be happy to help."
         order_summary_canceled: "Cancelled order"
         thanks: "Thank you, and I hope to make something lovely for you another time. The face behind Freddies Keepsakes ❤️"
+      inventory_cancellation:
+        dear_customer: "Hi there,"
+        instructions: "I'm really sorry, but I've had to cancel some items from your order. They're listed below, and you won't be charged for them."
+        order_summary_canceled: "Cancelled items"
+        subject: "Some items in your order have been cancelled"
+    reimbursement_mailer:
+      reimbursement_email:
+        dear_customer: "Hi there,"
+        instructions: "Your refund has been processed. Here are the details."
+        refund_summary: "Your refund"
+        exchange_summary: "Your exchange"
+        thanks: "If anything doesn't look right, just reply to this email and I'll sort it out. The face behind Freddies Keepsakes ❤️"
+        subject: "Your refund"
     shipment_mailer:
       shipped_email:
         dear_customer: "Hi there,"

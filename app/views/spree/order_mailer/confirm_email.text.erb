@@ -3,7 +3,9 @@
 
 <%= t('.instructions') %>
 
+<% receipt = OrderReceipt.new(@order) -%>
 <%= t('.order_summary') %> - <%= @order.number %>
+Placed on <%= receipt.placed_on_text %>
 --------------------------------------------------
 <% @order.line_items.each do |item| -%>
 <%= raw(item.variant.product.name) %>
@@ -36,6 +38,25 @@
 <%= raw(adjustment.label) %>: <%= adjustment.display_amount %>
 <% end -%>
 <%= t('.total') %> <%= @order.display_total %>
+<% receipt.payments.each do |payment| -%>
+Paid with <%= raw(payment.description) %>: <%= payment.amount %>
+<% end -%>
+<% if receipt.shipping_address_lines.any? -%>
+
+Delivering to:
+<% receipt.shipping_address_lines.each do |line| -%>
+  <%= raw(line) %>
+<% end -%>
+<% end -%>
+<% if receipt.billing_address_lines.any? && !receipt.billing_same_as_shipping? -%>
+
+Billing address:
+<% receipt.billing_address_lines.each do |line| -%>
+  <%= raw(line) %>
+<% end -%>
+<% end -%>
+
+Your invoice is attached as a PDF.
 
 <%= t('.thanks') %>
 

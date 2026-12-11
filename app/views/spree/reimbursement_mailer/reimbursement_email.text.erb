@@ -1,0 +1,28 @@
+<%# Plain-text refund email. raw() is fine here: plain text isn't rendered as HTML. -%>
+<%= t('.dear_customer') %>
+
+<%= t('.instructions') %>
+
+<%= t('.refund_summary') %> - order <%= @reimbursement.order.number %>
+--------------------------------------------------
+<% @reimbursement.return_items.each do |return_item| -%>
+<%= raw(return_item.variant.product.name) %><% if return_item.variant.options_text.present? %> (<%= raw(return_item.variant.options_text) %>)<% end %>: <%= return_item.display_total %>
+<% end -%>
+--------------------------------------------------
+Total refunded: <%= @reimbursement.display_total %>
+
+It goes back to the card or account you paid with, and usually shows within 5 to 10 working days.
+<% if @reimbursement.return_items.exchange_requested.present? -%>
+
+<%= t('.exchange_summary') %>:
+<% @reimbursement.return_items.exchange_requested.each do |return_item| -%>
+  <%= raw(return_item.variant.product.name) %> -> <%= raw(return_item.exchange_variant.product.name) %>
+<% end -%>
+<% end -%>
+
+<%= t('.thanks') %>
+
+--
+Freddies Keepsakes
+Shop: <%= main_app.store_url %>
+Contact: <%= main_app.contact_page_url %>

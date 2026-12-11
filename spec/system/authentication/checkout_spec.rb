@@ -121,7 +121,7 @@ RSpec.feature 'Checkout', :js, type: :system do
         ActionMailer::Base.deliveries.first || raise(Capybara::ExpectationNotMet, "reset email not sent yet")
       end
       token_url_regex = /\/user\/password\/edit\?reset_password_token=(.*)$/
-      token = token_url_regex.match(reset_password_email.body.to_s)[1]
+      token = token_url_regex.match(reset_password_email.text_part.body.decoded)[1]
 
       visit edit_spree_user_password_path(reset_password_token: token)
       fill_in 'Password:', with: 'password'

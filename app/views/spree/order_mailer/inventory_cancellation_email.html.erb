@@ -1,0 +1,17 @@
+<%# Sent when some items in an order are cancelled, in the shop's linen theme. Replaces solidus_core's plain template. %>
+<% s = EmailStyles %>
+<% scope = "spree.order_mailer.inventory_cancellation" %>
+<h1 style="<%= s::GREETING %>"><%= t("#{scope}.dear_customer") %></h1>
+<p style="<%= s::TEXT %>margin:0 0 26px;"><%= t("#{scope}.instructions") %></p>
+
+<p style="<%= s::LABEL %>">Order <%= @order.number %></p>
+<h2 style="<%= s::HEADING %>margin-bottom:10px;"><%= t("#{scope}.order_summary_canceled") %></h2>
+<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="<%= s::RULE %>">
+  <% @inventory_units.group_by(&:line_item).each do |line_item, units| %>
+    <%= render "spree/shared/email_item",
+          product_name: line_item.variant.product.name, options_text: line_item.variant.options_text,
+          personalisation: line_item.personalisation, detail: "Quantity: #{units.size}" %>
+  <% end %>
+</table>
+
+<p style="<%= s::TEXT %>margin:26px 0 0;">If you have any questions, just reply to this email. The face behind Freddies Keepsakes ❤️</p>

@@ -67,10 +67,11 @@
       <% [["Choose", "Pick pyjamas, a top, a door sign, a taggie, a tumbler or any of the other goodies in the store."],
           ["Personalise", "Add the names, dates or words that make it yours, or tell me your own idea."],
           ["Made with love", "I make every order with care, love and attention, then send it on its way to you."]].each_with_index do |(step, text), index| %>
-        <li class="flex flex-col items-center text-center gap-4 rounded-2xl bg-sand dark:bg-black p-8">
-          <span class="flex h-12 w-12 items-center justify-center rounded-full bg-brand-slate text-brand-gold font-serif-md text-body-20"><%= index + 1 %></span>
+        <%# Linen cards like the hero, numbered with wooden blocks like the ones in the illustration. %>
+        <li class="flex flex-col items-center text-center gap-4 rounded-2xl bg-[radial-gradient(ellipse_at_center,#F7F1E6,#EDE4D5)] p-8 shadow-xs ring-1 ring-brand-slate/5 dark:bg-[radial-gradient(ellipse_at_center,#36414D,#262E37)] dark:ring-white/10">
+          <span class="flex h-12 w-12 items-center justify-center rounded-lg bg-gradient-to-br from-[#E2C29B] to-[#C99D6E] font-serif-md text-body-22 font-bold text-accent-600 shadow-md <%= %w[-rotate-6 rotate-3 -rotate-2][index] %>"><%= index + 1 %></span>
           <h3 class="font-sans-md text-body-20"><%= step %></h3>
-          <p class="text-body-sm text-gray-600 dark:text-gray-300 leading-relaxed"><%= text %></p>
+          <p class="text-body-sm text-brand-slate dark:text-gray-300 leading-relaxed"><%= text %></p>
         </li>
       <% end %>
     </ol>

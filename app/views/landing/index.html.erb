@@ -1,4 +1,4 @@
-<%# Brand homepage. Images and customer reviews are still placeholders. %>
+<%# Brand homepage. %>
 
 <%# Hero: the illustration fills the section on large screens, with the text in the clear space in its middle. On smaller screens the text sits under it. %>
 <section class="relative bg-[#EFE7DA] text-brand-slate-deep dark:bg-[#2C353F] dark:text-sand lg:flex lg:aspect-[21/10] lg:items-center lg:justify-center lg:overflow-hidden">
@@ -19,7 +19,7 @@
   <div class="relative flex flex-col items-center gap-5 px-5 py-12 text-center lg:max-w-[44%] lg:px-0 lg:py-0 lg:pb-[8%]">
     <p class="text-eyebrow uppercase font-sans-md text-accent-600 dark:text-accent-300">Personalised gifts, made with love</p>
     <h1 class="font-serif text-h4 lg:text-h5 xl:text-h3">It's the little personal touches that make something extra special</h1>
-    <p class="text-body-md lg:text-body xl:text-body-md text-gray-700 dark:text-gray-200 max-w-lg">Personalised tops, jumpers, cups and lots of other lovely goodies. Whether it's the perfect gift for someone you love, a treat for yourself or something completely unique, I'm here to help bring your ideas to life.</p>
+    <p class="text-body-md lg:text-body xl:text-body-md text-gray-700 dark:text-gray-200 max-w-lg">Dino pyjamas, personalised tops, door signs, taggies, tumblers and lots of other lovely goodies. Whether it's the perfect gift for someone you love, a treat for yourself or something completely unique, I'm here to help bring your ideas to life.</p>
     <div class="flex flex-wrap justify-center gap-4">
       <%= render "shared/call_to_action", label: "Shop the store", url: store_path %>
       <%= link_to "Meet the maker", "#our-story", class: "w-fit py-3 px-7 rounded-full text-body-sm font-sans-md tracking-wider leading-none uppercase whitespace-nowrap border border-brand-slate/40 bg-white/60 text-brand-slate-deep transition-colors duration-200 hover:border-brand-slate hover:bg-white dark:border-white/30 dark:bg-white/10 dark:text-sand dark:hover:border-white/60 dark:hover:bg-white/20" %>
@@ -33,13 +33,21 @@
     <p class="text-eyebrow uppercase font-sans-md text-accent-600 dark:text-accent-300">What I make</p>
     <h2 class="font-serif text-h5 md:text-h3">Lovely personalised goodies</h2>
   </div>
-  <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-    <% ["Tops", "Jumpers", "Cups"].each do |name| %>
-      <%= link_to store_path, class: "group flex flex-col gap-4" do %>
-        <%= render "landing/placeholder_image", label: "#{name} image", classes: "aspect-square w-full transition-colors group-hover:border-accent-300" %>
-        <span class="flex items-center justify-between font-sans-md text-body-md">
+  <%# Illustrated tiles cut from the hero; swap each image for a product photo when you have one. %>
+  <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-5">
+    <% [["Dino pyjamas", "dino-pyjamas"],
+        ["Personalised tops", "personalised-tops"],
+        ["Door signs", "door-signs"],
+        ["Taggie comforters", "taggies"],
+        ["Tumblers", "tumblers"]].each do |name, image| %>
+      <%= link_to store_path, class: "group flex flex-col gap-3" do %>
+        <span class="block overflow-hidden rounded-2xl shadow-xs ring-1 ring-brand-slate/5 transition-shadow duration-300 group-hover:shadow-md dark:ring-white/10">
+          <%= image_tag "products/#{image}.webp", alt: "", loading: "lazy", width: 800, height: 800,
+                class: "block aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-105" %>
+        </span>
+        <span class="flex items-center justify-between gap-2 font-sans-md text-body sm:text-body-md">
           <%= name %>
-          <svg class="w-5 h-5 fill-current transition-transform group-hover:translate-x-1" aria-hidden="true">
+          <svg class="w-5 h-5 shrink-0 fill-current transition-transform group-hover:translate-x-1" aria-hidden="true">
             <use xlink:href="<%= image_path('remixicon.symbol.svg') %>#ri-arrow-right-line"></use>
           </svg>
         </span>
@@ -56,7 +64,7 @@
       <h2 class="font-serif text-h5 md:text-h3">Personalised in three steps</h2>
     </div>
     <ol class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      <% [["Choose", "Pick a top, jumper, cup or any of the other goodies in the store."],
+      <% [["Choose", "Pick pyjamas, a top, a door sign, a taggie, a tumbler or any of the other goodies in the store."],
           ["Personalise", "Add the names, dates or words that make it yours, or tell me your own idea."],
           ["Made with love", "I make every order with care, love and attention, then send it on its way to you."]].each_with_index do |(step, text), index| %>
         <li class="flex flex-col items-center text-center gap-4 rounded-2xl bg-sand dark:bg-black p-8">
@@ -79,7 +87,7 @@
       <p class="text-eyebrow uppercase font-sans-md text-accent-600 dark:text-accent-300">Hi, and welcome! 👋</p>
       <h2 class="font-serif text-h5 md:text-h3">The face behind the business</h2>
       <p class="text-body text-gray-600 dark:text-gray-300 leading-relaxed">I'm so happy you're here! I started my business with one very special reason in mind: to be able to spend more time at home with my little boy while doing something I absolutely love.</p>
-      <p class="text-body text-gray-600 dark:text-gray-300 leading-relaxed">I'm a small, one-person business creating personalised products, including tops, jumpers, cups and lots of other lovely personalised goodies.</p>
+      <p class="text-body text-gray-600 dark:text-gray-300 leading-relaxed">I'm a small, one-person business creating personalised products, including dino pyjamas, tops, door signs, taggies, tumblers and lots of other lovely personalised goodies.</p>
       <p class="text-body text-gray-600 dark:text-gray-300 leading-relaxed">As a small business, every order really does mean the world to me. I put care, love and attention into everything I create, and I want every customer to feel special and happy with their purchase.</p>
       <p class="font-serif text-body-md">Lots of love,<br>The face behind the business ❤️</p>
       <div class="flex flex-wrap gap-4">
@@ -90,7 +98,11 @@
   </div>
 </section>
 
-<%# Testimonials %>
+<%# Testimonials: hidden until there are real reviews. Add them as [quote, name] pairs and the section appears. %>
+<% reviews = [
+  # ["Absolutely love my son's personalised pyjamas, the quality is amazing!", "Sarah, Leeds"],
+] %>
+<% if reviews.any? %>
 <section class="bg-cream dark:bg-light-black">
   <div class="wrapper py-16 md:py-24">
     <div class="flex flex-col items-center text-center gap-3 mb-10 md:mb-14">
@@ -98,18 +110,19 @@
       <h2 class="font-serif text-h5 md:text-h3">What customers say</h2>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <% 3.times do |i| %>
+      <% reviews.each do |quote, name| %>
         <figure class="flex flex-col gap-5 rounded-2xl bg-sand dark:bg-black p-8">
           <svg class="w-8 h-8 fill-brand-gold" aria-hidden="true">
             <use xlink:href="<%= image_path('remixicon.symbol.svg') %>#ri-double-quotes-l"></use>
           </svg>
-          <blockquote class="font-serif text-body-md leading-relaxed">Customer review placeholder. A short quote from a happy customer will go here.</blockquote>
-          <figcaption class="text-body-sm font-sans-md text-gray-500 dark:text-gray-300">Customer name <%= i + 1 %></figcaption>
+          <blockquote class="font-serif text-body-md leading-relaxed"><%= quote %></blockquote>
+          <figcaption class="text-body-sm font-sans-md text-gray-500 dark:text-gray-300"><%= name %></figcaption>
         </figure>
       <% end %>
     </div>
   </div>
 </section>
+<% end %>
 
 <%# Closing call to action: the same linen and illustrated touches as the hero. %>
 <section class="wrapper pt-16 md:pt-24">

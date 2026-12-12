@@ -11,6 +11,9 @@ require "ipaddr"
 # A request that skips Cloudflare and hits the server directly isn't from one
 # of these, so its own address is used and a forged header is ignored.
 #
+# This needs kamal-proxy to pass the header on: forward_headers: true in
+# config/deploy.yml.
+#
 # Cloudflare rarely changes the list; if it does, update it here.
 module CloudflareIps
   RANGES = %w[

@@ -10,7 +10,8 @@ require "net/http"
 # Keys come from credentials (turnstile.site_key / turnstile.secret_key) or
 # the TURNSTILE_SITE_KEY / TURNSTILE_SECRET_KEY environment variables. Without
 # them the box is left off, so the form still works. Development uses
-# Cloudflare's published test keys, which always pass.
+# Cloudflare's published test keys, which always pass. Tests leave it off
+# unless they stub the keys.
 class Turnstile
   VERIFY_URL = URI("https://challenges.cloudflare.com/turnstile/v0/siteverify")
   SCRIPT_URL = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
@@ -22,12 +23,16 @@ class Turnstile
 
   class << self
     def site_key
+      return if Rails.env.test? # off in tests unless a test switches it on
+
       ENV["TURNSTILE_SITE_KEY"].presence ||
         Rails.application.credentials.dig(:turnstile, :site_key).presence ||
         (TEST_SITE_KEY if Rails.env.development?)
     end
 
     def secret_key
+      return if Rails.env.test? # off in tests unless a test switches it on
+
       ENV["TURNSTILE_SECRET_KEY"].presence ||
         Rails.application.credentials.dig(:turnstile, :secret_key).presence ||
         (TEST_SECRET_KEY if Rails.env.development?)

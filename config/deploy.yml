@@ -23,6 +23,12 @@ servers:
 proxy:
   ssl: true
   host: freddieskeepsakes.co.uk
+  # With ssl on, kamal-proxy drops the X-Forwarded-For header Cloudflare sends
+  # unless told to keep it. The app needs it to see the visitor's real address
+  # (see config/cloudflare_ips.rb). kamal-proxy appends the address that
+  # actually connected, so a forged header from someone skipping Cloudflare is
+  # still ignored.
+  forward_headers: true
 
 # Where you keep your container images.
 registry:

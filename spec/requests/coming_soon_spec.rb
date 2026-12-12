@@ -68,6 +68,16 @@ RSpec.describe "Coming soon page", type: :request do
       expect(response).to redirect_to("/contact#contact-form")
     end
 
+    it "loads the scripts the contact form's Turnstile box needs" do
+      allow(Turnstile).to receive_messages(site_key: "site-key", secret_key: "secret-key")
+
+      get "/contact"
+
+      html = Nokogiri::HTML(response.body)
+      expect(html.at_css("[data-controller='turnstile']")).to be_present
+      expect(html.at_css("script[type='importmap']")).to be_present
+    end
+
     it "keeps the health check and sign-in working" do
       get "/up"
       expect(response).to have_http_status(:ok)

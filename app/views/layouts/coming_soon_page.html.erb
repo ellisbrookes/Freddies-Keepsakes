@@ -13,8 +13,8 @@
     <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag 'solidus_starter_frontend', media: 'screen' %>
 
-    <%= favicon_link_tag '/favicon.png', rel: 'icon', type: 'image/png' %>
-    <%= favicon_link_tag '/apple-touch-icon.png', rel: 'apple-touch-icon', type: 'image/png' %>
+    <%= favicon_link_tag versioned_public_path('favicon.png'), rel: 'icon', type: 'image/png' %>
+    <%= favicon_link_tag versioned_public_path('apple-touch-icon.png'), rel: 'apple-touch-icon', type: 'image/png' %>
     <meta name="theme-color" content="#F4EEE4">
   </head>
 

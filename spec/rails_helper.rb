@@ -35,6 +35,10 @@ rescue ActiveRecord::PendingMigrationError => e
   abort e.to_s.strip
 end
 RSpec.configure do |config|
+  # Start every example with fresh attempt counters (see AttemptLimits), so
+  # sign-ins in one test don't count towards another's limit.
+  config.before { AttemptLimits::TEST_STORE.clear }
+
   # Remove this line if you're not using ActiveRecord or ActiveRecord fixtures
   config.fixture_paths = [
     Rails.root.join('spec/fixtures')

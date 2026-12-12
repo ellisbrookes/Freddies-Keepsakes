@@ -23,7 +23,11 @@
       <p class="text-eyebrow uppercase font-sans-md text-accent-600 dark:text-accent-300">Send me a message</p>
       <h2 class="mt-2 font-serif text-h4 md:text-h3">Let's make something lovely</h2>
 
-      <% if errors.any? %>
+      <% if @contact_form_alert %>
+        <div class="mt-6 rounded-xl border border-[#B4442F]/30 bg-[#FBEAE5] px-4 py-3 text-body-sm text-[#862219] dark:border-[#E8917F]/40 dark:bg-[#E8917F]/10 dark:text-[#F3C2B6]" role="alert">
+          <%= @contact_form_alert %>
+        </div>
+      <% elsif errors.any? %>
         <div class="mt-6 rounded-xl border border-[#B4442F]/30 bg-[#FBEAE5] px-4 py-3 text-body-sm text-[#862219] dark:border-[#E8917F]/40 dark:bg-[#E8917F]/10 dark:text-[#F3C2B6]" role="alert">
           Please check the <%= errors.attribute_names.size == 1 ? "highlighted box" : "highlighted boxes" %> below.
         </div>
@@ -65,8 +69,16 @@
         <div>
           <%= f.label :message, "Your message", class: label_class %>
           <%= f.text_area :message, rows: 6, maxlength: 5000, placeholder: "Tell me what you have in mind: names, colours, dates, anything that helps.", class: [field_class, "resize-y", (error_field_class if errors[:message].any?)], aria: { required: true, invalid: errors[:message].any?, describedby: ("contact_message_error" if errors[:message].any?) } %>
-          <% if errors[:message].any? %><p id="contact_message_error" class="mt-1.5 text-body-xs text-[#B4442F] dark:text-[#E8917F]">Please write a message of at least 10 characters.</p><% end %>
+          <% if errors[:message].any? %><p id="contact_message_error" class="mt-1.5 text-body-xs text-[#B4442F] dark:text-[#E8917F]"><%= errors.of_kind?(:message, :too_many_links) ? "Please include no more than #{ContactMessage::MAX_LINKS} links." : "Please write a message of at least 10 characters." %></p><% end %>
         </div>
+
+        <%# When the form was shown, signed, so anything sent back within seconds is dropped as a bot. %>
+        <%= hidden_field_tag :form_started, ContactMessage.started_token, id: nil %>
+
+        <%# Cloudflare Turnstile: the "verify you're human" box. Left off if no keys are set (see Turnstile). %>
+        <% if Turnstile.enabled? %>
+          <div class="min-h-[65px]" data-controller="turnstile" data-turnstile-site-key-value="<%= Turnstile.site_key %>" data-turnstile-script-url-value="<%= Turnstile::SCRIPT_URL %>"></div>
+        <% end %>
 
         <%# Honeypot: hidden from people and screen readers, so only bots fill it in. %>
         <div class="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true">

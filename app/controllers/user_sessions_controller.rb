@@ -1,6 +1,11 @@
 # frozen_string_literal: true
 
 class UserSessionsController < Devise::SessionsController
+  include AttemptLimits
+
+  limit_attempts to: 10, within: 5.minutes, only: :create, back_to: "/login",
+    message: "Too many sign-in attempts. Please wait a few minutes and try again."
+
   # This is included in ControllerHelpers::Order.  We just want to call
   # it after someone has successfully logged in.
   after_action :set_current_order, only: :create

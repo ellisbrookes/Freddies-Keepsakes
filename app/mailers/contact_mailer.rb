@@ -12,6 +12,6 @@ class ContactMailer < Spree::BaseMailer
     mail to: from_address(store),
       from: from_address(store),
       reply_to: email_address_with_name(contact_message.email, contact_message.name),
-      subject: "Contact form: #{contact_message.topic} from #{contact_message.name}"
+      subject: "#{"[Possible spam] " if contact_message.possible_spam?}Contact form: #{contact_message.topic} from #{contact_message.name}"
   end
 end

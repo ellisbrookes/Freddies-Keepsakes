@@ -61,7 +61,7 @@ RSpec.describe "Coming soon page", type: :request do
 
     it "sends pre-order messages from the contact form" do
       expect {
-        post "/contact", params: { contact_message: { name: "Sarah", email: "sarah@example.com", topic: "A pre-order",
+        post "/contact", params: { form_started: ContactMessage.started_token(30.seconds.ago), contact_message: { name: "Sarah", email: "sarah@example.com", topic: "A pre-order",
           message: "I'd love to pre-order the dino pyjamas.", website: "" } }
       }.to have_enqueued_mail(ContactMailer, :new_message)
 

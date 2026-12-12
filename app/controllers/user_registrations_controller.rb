@@ -1,6 +1,11 @@
 # frozen_string_literal: true
 
 class UserRegistrationsController < Devise::RegistrationsController
+  include AttemptLimits
+
+  limit_attempts to: 5, within: 1.hour, only: :create, back_to: "/user/sign_up",
+    message: "Too many accounts created from here. Please try again later."
+
   before_action :check_permissions, only: [ :edit, :update ]
   skip_before_action :require_no_authentication
 

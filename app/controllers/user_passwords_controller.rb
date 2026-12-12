@@ -1,6 +1,11 @@
 # frozen_string_literal: true
 
 class UserPasswordsController < Devise::PasswordsController
+  include AttemptLimits
+
+  limit_attempts to: 5, within: 15.minutes, only: :create, back_to: "/password/recover",
+    message: "Too many password reset requests. Please wait a few minutes and try again."
+
   # Overridden due to bug in Devise.
   #   respond_with resource, location: new_session_path(resource_name)
   # is generating bad url /session/new.user

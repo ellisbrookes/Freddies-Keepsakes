@@ -29,6 +29,7 @@
     <li><strong>Delivery companies</strong> (such as Royal Mail), to get your parcel to you.</li>
     <li><strong>The payment provider</strong>, <%= fill_in_later("payment provider, e.g. Stripe or PayPal") %>, to take your payment.</li>
     <li><strong>The website's hosting and email services</strong>, which store and send information for me: <%= fill_in_later("hosting provider and email provider") %>.</li>
+    <li><strong>Cloudflare</strong>, which protects the website from attacks and checks that messages sent through the contact form come from a person, not a bot. That check (Cloudflare Turnstile) looks at technical details from your browser, such as your IP address, and doesn't use cookies to track you.</li>
   </ul>
   <p>Some of these may store information outside the UK. Where they do, they're required to protect it to UK standards.</p>
 

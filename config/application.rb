@@ -1,6 +1,7 @@
 require_relative "boot"
 
 require "rails/all"
+require_relative "cloudflare_ips"
 
 # Require the gems listed in Gemfile, including any gems
 # you've limited to :test, :development, or :production.
@@ -8,6 +9,10 @@ Bundler.require(*Rails.groups)
 
 module FreddiesKeepsakes
   class Application < Rails::Application
+    # Read the visitor's real address through Cloudflare (see cloudflare_ips.rb).
+    # The defaults keep trusting local and private addresses, such as kamal-proxy.
+    config.action_dispatch.trusted_proxies = ActionDispatch::RemoteIp::TRUSTED_PROXIES + CloudflareIps::RANGES
+
     if defined?(FactoryBotRails)
       initializer after: "factory_bot.set_factory_paths" do
         require "spree/testing_support/factory_bot"

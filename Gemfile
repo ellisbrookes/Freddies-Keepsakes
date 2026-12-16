@@ -84,7 +84,7 @@ group :development, :test do
   gem "rspec-activemodel-mocks", "~> 1.3.0"
   gem "factory_bot", ">= 4.8"
   gem "factory_bot_rails"
-  gem "ffaker", "~> 2.13"
+  gem "ffaker", "~> 2.27"
   gem "rubocop", "~> 1.93"
   gem "rubocop-performance", "~> 1.5"
   gem "rubocop-rails", "~> 2.3"

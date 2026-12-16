@@ -172,7 +172,7 @@ GEM
     factory_bot_rails (6.5.1)
       factory_bot (~> 6.5)
       railties (>= 6.1.0)
-    ffaker (2.25.0)
+    ffaker (2.27.0)
     ffi (1.17.4-aarch64-linux-gnu)
     ffi (1.17.4-aarch64-linux-musl)
     ffi (1.17.4-arm-linux-gnu)
@@ -682,7 +682,7 @@ DEPENDENCIES
   debug
   factory_bot (>= 4.8)
   factory_bot_rails
-  ffaker (~> 2.13)
+  ffaker (~> 2.27)
   image_processing (~> 1.2)
   importmap-rails
   jbuilder

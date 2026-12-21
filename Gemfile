@@ -95,7 +95,7 @@ gem "solidus_admin", ">= 0.2"
 
 gem "solidus_stripe", "~> 5.0"
 
-gem "prawn", "~> 2.4"
+gem "prawn", "~> 2.5"
 gem "prawn-table", "~> 0.2.2"
 
 gem "pdf-reader", "~> 2.16", group: :test

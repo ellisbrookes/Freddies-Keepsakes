@@ -98,4 +98,4 @@ gem "solidus_stripe", "~> 5.0"
 gem "prawn", "~> 2.5"
 gem "prawn-table", "~> 0.2.2"
 
-gem "pdf-reader", "~> 2.16", group: :test
+gem "pdf-reader", "~> 2.18", group: :test
